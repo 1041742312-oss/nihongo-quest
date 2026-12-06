@@ -46,8 +46,7 @@ main{padding:28px 34px 70px;min-width:0}.top{display:flex;justify-content:space-
 <div class="section-title"><h2>✨ 今天可以学</h2><span class="muted">建议 10 分钟</span></div><div class="path" id="todayCards"></div>
 <div class="notice">学习建议：先完成五十音，再按《大家的日语》初级 I（第 1–25 课）推进 N5 基础；之后补充 N4 语法、词汇、阅读和听力。JLPT 等级与教材课次并非严格一一对应。</div>
 </section>
-<section id="map" class="hidden"><div class="top"><h1>🗺️ 闯关地图</h1><div class="stats"><div class="stat">⚡ <span id="xpMap">0</span> XP</div></div></div><p class="muted">完成当前关卡解锁下一关。也可以通过阶段能力测试，证明已掌握的内容并跳过对应基础课程。</p>
-<div class="panel" style="margin:16px 0 18px"><h3>🚀 能力测试 · 考过即可跳级</h3><p class="muted">每套 10 题，答对至少 8 题（80%）即可跳过前置课程。测试不扣生命值；未通过可以重新挑战。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><div class="day-card"><b>🌱 N5 入门测试</b><span class="smallnote">通过后跳过五十音基础入门 5 关，直接从 N5 主线开始。</span><button class="primary" style="margin-top:12px;width:100%" id="placementN5Btn" onclick="startPlacementExam('N5')">参加 N5 跳级考试</button></div><div class="day-card"><b>🎓 N4 进阶测试</b><span class="smallnote">通过后跳过基础入门与 N5 主线共 30 关，直接进入 N4。</span><button class="primary" style="margin-top:12px;width:100%" id="placementN4Btn" onclick="startPlacementExam('N4')">参加 N4 跳级考试</button></div></div><div id="placementArea"></div></div><div id="lessonMap"></div></section>
+<section id="map" class="hidden"><div class="top"><h1>🗺️ 闯关地图</h1><div class="stats"><div class="stat">⚡ <span id="xpMap">0</span> XP</div></div></div><p class="muted">每一关都可以正常学习，也可以参加本关跳关考试。通过后直接记为通关并解锁下一关；不需要参加 N5／N4 阶段考试。</p><div id="mapJumpExam"></div><div id="lessonMap"></div></section>
 <section id="kana" class="hidden"><div class="top"><h1>あ 五十音练习室</h1><span class="muted">点击假名听发音</span></div><div class="tabs"><button class="tab active" onclick="kanaMode('hira',this)">平假名</button><button class="tab" onclick="kanaMode('kata',this)">片假名</button><button class="tab" onclick="kanaMode('quiz',this)">认读挑战</button></div><div id="kanaContent"></div></section>
 <section id="vocab" class="hidden"><div class="top"><h1>📚 单词记忆卡</h1><div class="stats"><div class="stat">待复习 <span id="dueCount">0</span></div></div></div><p class="muted">主动回忆比反复看更有效。翻卡后选择是否记住，系统会安排下次复习。</p><div id="flashArea"></div><div class="actions" style="max-width:560px;margin:15px auto"><button class="secondary" onclick="prevCard()">上一张</button><span class="muted" id="cardIndex">1 / 20</span><button class="secondary" onclick="nextCard()">下一张</button></div><div class="actions" style="max-width:560px;margin:15px auto"><button class="outline" onclick="rateCard(false)">还不熟悉</button><button class="primary" onclick="rateCard(true)">记住了 ✓</button></div><div class="panel" style="margin-top:20px"><h3>📖 本阶段词汇表</h3><div id="vocabList"></div></div></section>
 <section id="review" class="hidden"><div class="top"><h1>🔁 错题与复习</h1></div><div class="panel"><p class="muted">做错的题会自动收集在这里。复习后再挑战一次。</p><div id="mistakes"></div></div></section>
@@ -208,9 +207,9 @@ function updateStats(){['xp','xpMap'].forEach(id=>{let e=document.getElementById
 function showPage(p){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='review')renderMistakes();if(p==='kana')renderKana('hira');if(p==='vocab')renderFlash();if(p==='map')renderMap()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function continueLearning(){let l=lessons.find(x=>!state.done.includes(x.id)&&(x.id===0||state.done.includes(x.id-1)));if(l)startLesson(l.id);else showPage('map')}
-function cardHTML(l){let done=state.done.includes(l.id),locked=l.id>0&&!state.done.includes(l.id-1);return `<div class="lesson-card ${locked?'locked':''}" ${locked?'':'onclick="startLesson('+l.id+')"'}><div style="display:flex;justify-content:space-between"><span class="em">${l.icon}</span><span class="pill ${locked?'lock':''}">${done?'已通关':locked?'🔒 未解锁':l.level}</span></div><h4>${l.title}</h4><p>${l.desc}</p><div class="cardfoot"><span>5 道练习</span><span>${done?'✓ 完成':'+'+l.xp+' XP'}</span></div></div>`}
+function cardHTML(l,showJump=true){let done=state.done.includes(l.id),locked=l.id>0&&!state.done.includes(l.id-1);return `<div class="lesson-card ${locked?'locked':''}" ${locked?'':'onclick="startLesson('+l.id+')"'}><div style="display:flex;justify-content:space-between"><span class="em">${l.icon}</span><span class="pill ${locked?'lock':''}">${done?'已通关':locked?'🔒 未解锁':l.level}</span></div><h4>${l.title}</h4><p>${l.desc}</p><div class="cardfoot"><span>${l.qs.length} 道练习</span><span>${done?'✓ 完成':'+'+l.xp+' XP'}</span></div>${done||!showJump?'':`<button class="secondary" style="width:100%;margin-top:10px" onclick="event.stopPropagation();startMapJumpExam(${l.id})">📝 考试跳过本关</button>`}</div>`}
 function renderMap(){let html='';[['基础入门',0,5],['JLPT N5 · 大家的日语初级 I 主线',5,30],['JLPT N4 · 大家的日语初级 II 与进阶专题',30,lessons.length]].forEach(([name,a,b])=>{html+=`<div class="section-title"><h2>${name}</h2><span class="muted">${Math.min(b,lessons.length)-a} 关</span></div><div class="path">${lessons.slice(a,b).map(cardHTML).join('')}</div>`});document.getElementById('lessonMap').innerHTML=html}
-function renderHome(){document.getElementById('homeCourses').innerHTML=lessons.slice(0,3).map(l=>`<div class="course-row"><div class="course-icon">${l.icon}</div><div><b>${l.title}</b><small>${l.desc}</small></div><span class="pill ${state.done.includes(l.id)?'':'lock'}">${state.done.includes(l.id)?'完成':'课程'}</span></div>`).join('');let done=state.done.length;document.getElementById('missions').innerHTML=[['完成 1 个学习关卡',Math.min(done,1),1],['累计获得 30 XP',Math.min(state.xp,30),30],['累计通关 3 关',Math.min(done,3),3]].map(m=>`<div class="mission ${m[1]>=m[2]?'done':''}"><div class="tick">${m[1]>=m[2]?'✓':''}</div><div><b>${m[0]}</b><small>${m[1]} / ${m[2]}</small></div></div>`).join('');let d=['一','二','三','四','五','六','日'],today=(new Date().getDay()+6)%7;document.getElementById('week').innerHTML=d.map((x,i)=>`<span class="${i===today?'today':''}">${x}<b>${i===today?'✓':'·'}</b></span>`).join('');let next=lessons.find(l=>!state.done.includes(l.id)&&(l.id===0||state.done.includes(l.id-1)));document.getElementById('todayCards').innerHTML=next?cardHTML(next)+`<div class="lesson-card" onclick="showPage('kana')"><span class="em">あ</span><h4>五十音练习室</h4><p>随时练平假名、片假名和发音认读。</p><div class="cardfoot"><span>发音训练</span><span>开始 →</span></div></div>`:`<div class="panel">🎉 所有关卡完成，继续用模拟考试巩固知识！</div>`}
+function renderHome(){document.getElementById('homeCourses').innerHTML=lessons.slice(0,3).map(l=>`<div class="course-row"><div class="course-icon">${l.icon}</div><div><b>${l.title}</b><small>${l.desc}</small></div><span class="pill ${state.done.includes(l.id)?'':'lock'}">${state.done.includes(l.id)?'完成':'课程'}</span></div>`).join('');let done=state.done.length;document.getElementById('missions').innerHTML=[['完成 1 个学习关卡',Math.min(done,1),1],['累计获得 30 XP',Math.min(state.xp,30),30],['累计通关 3 关',Math.min(done,3),3]].map(m=>`<div class="mission ${m[1]>=m[2]?'done':''}"><div class="tick">${m[1]>=m[2]?'✓':''}</div><div><b>${m[0]}</b><small>${m[1]} / ${m[2]}</small></div></div>`).join('');let d=['一','二','三','四','五','六','日'],today=(new Date().getDay()+6)%7;document.getElementById('week').innerHTML=d.map((x,i)=>`<span class="${i===today?'today':''}">${x}<b>${i===today?'✓':'·'}</b></span>`).join('');let next=lessons.find(l=>!state.done.includes(l.id)&&(l.id===0||state.done.includes(l.id-1)));document.getElementById('todayCards').innerHTML=next?cardHTML(next,false)+`<div class="lesson-card" onclick="showPage('kana')"><span class="em">あ</span><h4>五十音练习室</h4><p>随时练平假名、片假名和发音认读。</p><div class="cardfoot"><span>发音训练</span><span>开始 →</span></div></div>`:`<div class="panel">🎉 所有关卡完成，继续用模拟考试巩固知识！</div>`}
 function startLesson(id){if(id>0&&!state.done.includes(id-1))return;current=lessons[id];qi=0;correctNow=0;showPage('play');document.getElementById('lessonTitle').textContent=current.title;renderQuestion()}
 function renderQuestion(){let q=current.qs[qi];selected=-1;answered=false;document.getElementById('stepCount').textContent=(qi+1)+' / '+current.qs.length;document.getElementById('lessonBar').style.width=(qi/current.qs.length*100)+'%';document.getElementById('qtype').textContent='知识点小测 · 选择正确答案';document.getElementById('question').textContent=q[0];document.getElementById('qhint').textContent='';document.getElementById('feedback').innerHTML='';document.getElementById('xpHint').textContent='答对获得 +10 XP';document.getElementById('checkBtn').textContent='检查答案';document.getElementById('checkBtn').disabled=false;document.getElementById('answers').innerHTML=q.slice(1,5).map((a,i)=>`<button class="answer" onclick="choose(${i})">${['A','B','C','D'][i]}　${a}</button>`).join('')}
 function choose(i){if(answered)return;selected=i;document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',j===i))}
@@ -325,46 +324,64 @@ const extraWords = [
 ['経験（けいけん）','经验','名词'],['意見（いけん）','意见','名词'],['約束（やくそく）','约定','名词'],['予定（よてい）','计划；安排','名词'],['用事（ようじ）','事情','名词'],['機会（きかい）','机会','名词'],['場合（ばあい）','情况','名词'],['理由（りゆう）','理由','名词'],['気持ち（きもち）','心情','名词'],['考え（かんがえ）','想法','名词'],['文化（ぶんか）','文化','名词'],['社会（しゃかい）','社会','名词'],['生活（せいかつ）','生活','名词'],['自然（しぜん）','自然','名词'],['世界（せかい）','世界','名词'],['外国（がいこく）','外国','名词'],['留学生（りゅうがくせい）','留学生','名词'],['会議（かいぎ）','会议','名词'],['試験（しけん）','考试','名词'],['質問（しつもん）','问题；提问','名词']
 ];
 extraWords.forEach(w=>vocab.push(w));
-// Upgrade map counts and vocabulary navigation display to include all lessons/words.
-function renderMap(){let html='';[['基础入门',0,5],['JLPT N5 · 大家的日语初级 I 主线',5,30],['JLPT N4 · 大家的日语初级 II 与进阶专题',30,lessons.length]].forEach(([name,a,b])=>{html+=`<div class="section-title"><h2>${name}</h2><span class="muted">${Math.max(0,Math.min(b,lessons.length)-a)} 关</span></div><div class="path">${lessons.slice(a,b).map(cardHTML).join('')}</div>`});document.getElementById('lessonMap').innerHTML=html;refreshPlacementUI()}
-function refreshPlacementUI(){
- const passed=state.placementPassed||{};
- const n5=document.getElementById('placementN5Btn'),n4=document.getElementById('placementN4Btn');
- if(n5)n5.textContent=passed.N5?'✓ N5 已通过 · 再次测试':'参加 N5 跳级考试';
- if(n4)n4.textContent=passed.N4?'✓ N4 已通过 · 再次测试':'参加 N4 跳级考试';
+// Map-level skip exams: each lesson has its own test, independent of N5/N4 stages.
+let mapJumpLessonId=null,mapJumpIndex=0,mapJumpScore=0,mapJumpSelected=-1,mapJumpAnswered=false;
+function renderMap(){
+ let html='';
+ [['基础入门',0,5],['JLPT N5 · 大家的日语初级 I 主线',5,30],['JLPT N4 · 大家的日语初级 II 与进阶专题',30,lessons.length]].forEach(([name,a,b])=>{
+  html+=`<div class="section-title"><h2>${name}</h2><span class="muted">${Math.max(0,Math.min(b,lessons.length)-a)} 关</span></div><div class="path">${lessons.slice(a,b).map(cardHTML).join('')}</div>`;
+ });
+ document.getElementById('lessonMap').innerHTML=html;
 }
-let placementLevel=null,placementIndex=0,placementScore=0,placementSelected=-1;
-function startPlacementExam(level){
- placementLevel=level;placementIndex=0;placementScore=0;placementSelected=-1;
- renderPlacementQuestion();
+function startMapJumpExam(id){
+ const lesson=lessons[id];if(!lesson)return;
+ mapJumpLessonId=id;mapJumpIndex=0;mapJumpScore=0;mapJumpSelected=-1;mapJumpAnswered=false;
+ renderMapJumpQuestion();
+ document.getElementById('mapJumpExam').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function renderPlacementQuestion(){
- const area=document.getElementById('placementArea');if(!area)return;
- const set=placementLevel==='N5'?examN5:examN4,q=set[placementIndex];
- area.innerHTML=`<div class="exam-option" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${placementLevel} 跳级考试</b><span class="muted">${placementIndex+1} / ${set.length}</span></div><div class="progress" style="margin:10px 0 18px"><i style="width:${placementIndex/set.length*100}%"></i></div><div class="question" style="font-size:20px">${q[0]}</div><div class="answers">${q.slice(1,5).map((a,i)=>`<button class="answer" onclick="placementChoose(${i})">${['A','B','C','D'][i]}　${a}</button>`).join('')}</div><div id="placementFeedback"></div><button class="primary" id="placementNext" disabled onclick="placementNextQuestion()">确认答案</button></div>`;
- placementSelected=-1;
+function renderMapJumpQuestion(){
+ const lesson=lessons[mapJumpLessonId],q=lesson.qs[mapJumpIndex],area=document.getElementById('mapJumpExam');
+ area.innerHTML=`<div class="panel" style="margin:16px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>📝 ${lesson.title} · 跳关考试</b><div class="smallnote">答对至少 ${Math.ceil(lesson.qs.length*.8)} 题（80%）即可跳过本关</div></div><span class="muted">${mapJumpIndex+1} / ${lesson.qs.length}</span></div><div class="progress" style="margin:12px 0 18px"><i style="width:${mapJumpIndex/lesson.qs.length*100}%"></i></div><div class="question" style="font-size:20px">${q[0]}</div><div class="answers">${q.slice(1,5).map((a,i)=>`<button class="answer" onclick="chooseMapJumpAnswer(${i})">${['A','B','C','D'][i]}　${a}</button>`).join('')}</div><div id="mapJumpFeedback"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="secondary" onclick="cancelMapJumpExam()">退出考试</button><button class="primary" id="mapJumpNext" disabled onclick="nextMapJumpQuestion()">确认答案</button></div></div>`;
+ mapJumpSelected=-1;mapJumpAnswered=false;
 }
-function placementChoose(i){placementSelected=i;document.querySelectorAll('#placementArea .answer').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('placementNext').disabled=false}
-function placementNextQuestion(){
- if(placementSelected<0)return;
- const set=placementLevel==='N5'?examN5:examN4,q=set[placementIndex],ok=q[placementSelected+1]===q[5];
- if(ok)placementScore++;else state.mistakes.push({lesson:placementLevel+'跳级考试',q:q[0],correct:q[5],explain:q[6],time:Date.now()});
- placementIndex++;
- if(placementIndex<set.length){renderPlacementQuestion();return;}
- const pass=placementScore>=8,already=!!(state.placementPassed&&state.placementPassed[placementLevel]);
+function chooseMapJumpAnswer(i){
+ if(mapJumpAnswered)return;
+ mapJumpSelected=i;
+ document.querySelectorAll('#mapJumpExam .answer').forEach((b,j)=>b.classList.toggle('selected',j===i));
+ document.getElementById('mapJumpNext').disabled=false;
+}
+function nextMapJumpQuestion(){
+ if(mapJumpSelected<0||mapJumpAnswered)return;
+ mapJumpAnswered=true;
+ const lesson=lessons[mapJumpLessonId],q=lesson.qs[mapJumpIndex],ok=q[mapJumpSelected+1]===q[5];
+ if(ok)mapJumpScore++;
+ else state.mistakes.push({lesson:lesson.title+'·跳关考试',q:q[0],correct:q[5],explain:q[6],time:Date.now()});
+ state.totalAnswered=(state.totalAnswered||0)+1;
+ if(ok)state.totalCorrect=(state.totalCorrect||0)+1;
+ document.querySelectorAll('#mapJumpExam .answer').forEach((b,j)=>{
+  if(q[j+1]===q[5])b.classList.add('correct');
+  else if(j===mapJumpSelected)b.classList.add('wrong');
+ });
+ const fb=document.getElementById('mapJumpFeedback');
+ fb.innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ 回答正确！':'正确答案：'+q[5]+'。'} ${q[6]}</div>`;
+ const btn=document.getElementById('mapJumpNext');
+ btn.disabled=false;btn.textContent=mapJumpIndex===lesson.qs.length-1?'查看考试结果':'下一题';
+ btn.onclick=finishOrContinueMapJump;
+}
+function finishOrContinueMapJump(){
+ const lesson=lessons[mapJumpLessonId];
+ if(mapJumpIndex<lesson.qs.length-1){mapJumpIndex++;renderMapJumpQuestion();return;}
+ const pass=mapJumpScore>=Math.ceil(lesson.qs.length*.8),fresh=!state.done.includes(lesson.id);
  if(pass){
-  const limit=placementLevel==='N5'?5:30;
-  state.done=Array.from(new Set([...(state.done||[]),...Array.from({length:Math.min(limit,lessons.length)},(_,i)=>i)]));
-  state.placementPassed=state.placementPassed||{};state.placementPassed[placementLevel]=true;
-  if(!already)state.xp+=(placementLevel==='N5'?80:150);
+  state.done=Array.from(new Set([...(state.done||[]),lesson.id])).sort((a,b)=>a-b);
+  if(fresh)state.xp+=30;
  }
- state.totalAnswered=(state.totalAnswered||0)+set.length;state.totalCorrect=(state.totalCorrect||0)+placementScore;
- save();
- const area=document.getElementById('placementArea');
- area.innerHTML=`<div class="result" style="padding:22px 10px"><div class="trophy">${pass?'🎉':'💪'}</div><h2>${pass?'跳级成功！':'还差一点，再试一次'}</h2><h1>${placementScore} / ${set.length}</h1><p>${pass?(placementLevel==='N5'?'已跳过基础入门 5 关，现在可以从 N5 主线继续学习。':'已跳过基础入门与 N5 共 30 关，现在可以直接进入 N4。'):'需要至少答对 8 题（80%）才可跳级。建议复习薄弱知识点后重考。'}</p><b style="color:var(--deep)">${pass?(already?'本次通过，不重复发放奖励':`跳级奖励 +${placementLevel==='N5'?80:150} XP`):'本次不解锁课程'}</b><div style="margin-top:14px"><button class="secondary" onclick="startPlacementExam('${placementLevel}')">重新测试</button> <button class="outline" onclick="renderMap()">查看闯关地图</button></div></div>`;
- renderMap();
+ save();renderMap();
+ const area=document.getElementById('mapJumpExam');
+ area.innerHTML=`<div class="panel result" style="margin:16px 0;padding:22px 10px"><div class="trophy">${pass?'🎉':'💪'}</div><h2>${pass?'本关跳过成功！':'本次考试未通过'}</h2><h1>${mapJumpScore} / ${lesson.qs.length}</h1><p>${pass?'已将「'+lesson.title+'」标记为通关。下一关已按正常顺序解锁，你可以继续闯关。':'需要答对至少 '+Math.ceil(lesson.qs.length*.8)+' 题。可以复习本关内容后重新考试。'}</p><b style="color:var(--deep)">${pass?(fresh?'跳关奖励 +30 XP':'已通过，不重复发放奖励'):'错题已加入错题本'}</b><div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="secondary" onclick="startMapJumpExam(${lesson.id})">重新考试</button><button class="outline" onclick="document.getElementById('mapJumpExam').innerHTML='';renderMap()">返回闯关地图</button></div></div>`;
+ mapJumpLessonId=null;
 }
-
+function cancelMapJumpExam(){document.getElementById('mapJumpExam').innerHTML='';mapJumpLessonId=null;}
 // Daily goal and activity accounting, persisted in local browser storage.
 let dailyGoal=Number(localStorage.getItem('nihongoDailyGoal')||40);
 if(localStorage.getItem('nihongoLastXP')===null)localStorage.setItem('nihongoLastXP',String(state.xp||0));
