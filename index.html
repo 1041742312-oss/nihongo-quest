@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8fbf6">
+<title>にほんご QUEST｜日语闯关学习</title>
+<style>
+:root{--green:#58c70b;--deep:#388d09;--ink:#26343a;--muted:#75838a;--line:#e6ece8;--bg:#f7faf7;--mint:#eff9e9;--blue:#edf6ff;--yellow:#fff7dc;--pink:#fff0ef;--shadow:0 12px 35px #2030200b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1240px;min-height:100vh;margin:auto;background:#fff;display:grid;grid-template-columns:238px 1fr;box-shadow:var(--shadow)}
+aside{padding:24px 17px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px}.logo{font-size:20px;font-weight:950;color:var(--deep);letter-spacing:-.7px}.logo span{color:var(--ink)}.userbox{padding:14px;border:1px solid #e0efd8;background:#f4faef;border-radius:16px}.userbox b{display:block;font-size:14px}.userbox small{color:var(--muted)}
+nav{display:grid;gap:6px}nav button{padding:11px 12px;text-align:left;border-radius:11px;background:transparent;color:#536168;font-weight:750}nav button.active,nav button:hover{background:var(--mint);color:var(--deep)}.sidebottom{margin-top:auto;color:var(--muted);font-size:11px;line-height:1.65}
+main{padding:28px 34px 70px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.top h1{font-size:25px;margin:0}.muted{color:var(--muted);font-size:13px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{padding:8px 11px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:850;white-space:nowrap}
+.hero{padding:24px;border-radius:20px;background:linear-gradient(115deg,#effbe8,#f7fff3);border:1px solid #dcefd2;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:900;color:var(--deep)}.hero h2{font-size:25px;margin:8px 0}.hero p{margin:0;color:#627267;line-height:1.6}.primary{background:var(--green);color:white;padding:12px 18px;border-radius:12px;font-weight:900;box-shadow:0 4px 0 var(--deep);white-space:nowrap}.primary:active{transform:translateY(3px);box-shadow:none}.secondary{background:#f0f4f2;color:#536168;padding:10px 14px;border-radius:11px;font-weight:800}.outline{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:11px;color:var(--ink);font-weight:750}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:17px;padding:18px;background:white;box-shadow:0 3px 12px #20302004}.panel h3{margin:0 0 13px;font-size:17px}.progress{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:.3s}.course-row{display:grid;grid-template-columns:42px 1fr auto;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f3f0}.course-row:last-child{border:0}.course-icon{width:40px;height:40px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:19px}.course-row b{font-size:13px;display:block}.course-row small{color:var(--muted);font-size:11px}.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:var(--mint);color:var(--deep);font-weight:850}.pill.lock{background:#f0f2f1;color:#88938e}
+.week{display:flex;justify-content:space-between;margin:13px 0 18px}.week span{text-align:center;font-size:11px;color:var(--muted)}.week b{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#f0f3f0;margin:5px auto}.week .today b{background:var(--green);color:white}.mission{display:flex;gap:10px;align-items:center;margin:12px 0}.tick{width:24px;height:24px;border:2px solid #dce5dc;border-radius:8px;display:grid;place-items:center;color:white;flex:none}.mission.done .tick{background:var(--green);border-color:var(--green)}.mission b{font-size:12px}.mission small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-title h2{margin:0;font-size:19px}.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson-card{border:1px solid var(--line);border-radius:15px;padding:15px;cursor:pointer;transition:.15s;background:white}.lesson-card:hover{border-color:#a7d98a;transform:translateY(-2px)}.lesson-card.locked{opacity:.52;cursor:not-allowed}.lesson-card .em{font-size:23px}.lesson-card h4{margin:7px 0 5px;font-size:14px}.lesson-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}.cardfoot{display:flex;justify-content:space-between;margin-top:12px;color:var(--deep);font-size:11px;font-weight:850}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#f1f4f1;color:#536168;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:800}.tab.active{background:var(--mint);color:var(--deep)}
+.kana-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.kana{border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;background:white}.kana b{display:block;font-size:23px}.kana small{color:var(--muted);font-size:11px}.kana:active,.kana:hover{border-color:var(--green);background:var(--mint)}
+.wordrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.wordrow:last-child{border:0}.wordjp{min-width:130px}.wordjp b{font-size:18px}.wordjp small{display:block;color:var(--muted);font-size:11px}.wordmeaning{flex:1;font-size:13px}.tag{background:var(--blue);color:#2871a2;padding:4px 8px;border-radius:20px;font-size:10px}
+.lesson-view{max-width:740px;margin:5px auto}.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:9px;border-radius:20px;background:#edf1ed;margin:16px 0 30px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:20px}.qtype{color:var(--muted);font-size:12px}.question{font-size:26px;font-weight:900;margin:12px 0}.qhint{color:var(--muted);font-size:13px}.answers{display:grid;gap:10px;margin:23px 0}.answer{border:2px solid var(--line);background:white;border-radius:13px;padding:14px;text-align:left;font-weight:750;color:var(--ink)}.answer:hover{border-color:#b4d99e}.answer.selected{border-color:#8bd25b;background:#f5fff0}.answer.correct{border-color:var(--green);background:var(--mint)}.answer.wrong{border-color:#f19b9b;background:var(--pink)}.feedback{padding:13px;border-radius:12px;margin:12px 0;font-size:13px;font-weight:750;line-height:1.6}.good{background:var(--mint);color:#367b0b}.bad{background:var(--pink);color:#a63d42}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:17px}.flashcard{min-height:220px;border:1px solid #dcebd4;background:linear-gradient(140deg,#f3fbed,#fff);border-radius:20px;display:grid;place-items:center;text-align:center;padding:25px;cursor:pointer}.flashcard .big{font-size:42px;font-weight:900}.flashcard .translation{font-size:20px;margin-top:12px}.flashcard .hint{color:var(--muted);font-size:12px;margin-top:14px}
+.result{text-align:center;padding:35px 20px}.result .trophy{font-size:56px}.result h1{margin:10px}.result h2{color:var(--deep)}.exam-option{padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0}.exam-option b{display:block}.exam-option small{color:var(--muted)}
+.empty{text-align:center;padding:28px;color:var(--muted)}.notice{background:#fff8df;border:1px solid #f3e7b5;color:#76612a;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin:14px 0}
+.hidden{display:none!important}
+@media(max-width:780px){.app{display:block}aside{padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);gap:10px}.userbox,.sidebottom{display:none}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:9px 11px;font-size:12px}main{padding:19px 15px 45px}.top{align-items:flex-start;flex-direction:column}.hero{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.path{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.path{grid-template-columns:1fr}.question{font-size:22px}.kana-grid{gap:5px}.kana b{font-size:20px}.stats{gap:5px}.stat{padding:7px 8px}}
+
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.day-card{background:#f7faf7;border:1px solid var(--line);border-radius:14px;padding:14px}.day-card b{display:block;margin-bottom:6px}.meter{height:9px;background:#e8eee8;border-radius:20px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--green);border-radius:20px}.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.smallnote{font-size:12px;color:var(--muted);line-height:1.6}.backup-input{display:none}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#58cc02">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+</head>
+<body><div class="app">
+<aside><div class="logo">にほんご<span> QUEST</span></div><div class="userbox"><b>🌱 日语新手村</b><small>学习目标：JLPT N5 → N4</small></div>
+<nav id="nav">
+<button class="active" data-page="home">🏠 学习首页</button><button data-page="map">🗺️ 闯关地图</button><button data-page="kana">あ 五十音</button><button data-page="vocab">📚 单词记忆</button><button data-page="review">🔁 错题复习</button><button data-page="exam">🏆 模拟考试</button><button data-page="practice">🎧 听力阅读</button><button data-page="plan">📅 学习计划</button>
+</nav><div class="sidebottom">以《大家的日语》学习主题与语法顺序为主线，配套原创讲解和练习。教材原文及配套音频请使用正版教材。</div></aside>
+<main>
+<section id="home">
+<div class="top"><h1>おかえり！今天也来学日语吧</h1><div class="stats"><div class="stat">🔥 <span id="streak">0</span> 天</div><div class="stat">⚡ <span id="xp">0</span> XP</div><div class="stat">❤️ <span id="hearts">5</span></div></div></div>
+<div class="hero"><div><div class="eyebrow">YOUR JAPANESE JOURNEY</div><h2>从五十音开始，通关 N5 → N4</h2><p>每天 10–15 分钟。学一点、练一次、记得更牢。</p></div><button class="primary" onclick="continueLearning()">继续学习　→</button></div>
+<div class="grid"><div class="panel"><h3>🗺️ 学习进度</h3><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b id="stageName">零基础 · 五十音</b><span class="muted" id="pct">0%</span></div><div class="progress"><i id="overall"></i></div><div id="homeCourses"></div><button class="secondary" style="width:100%;margin-top:10px" onclick="showPage('map')">查看完整课程路线</button></div>
+<div class="panel"><h3>🎯 每日任务</h3><div class="muted">小步坚持，比突击更有效</div><div class="week" id="week"></div><div id="missions"></div></div></div>
+<div class="section-title"><h2>✨ 今天可以学</h2><span class="muted">建议 10 分钟</span></div><div class="path" id="todayCards"></div>
+<div class="notice">学习建议：先完成五十音，再按《大家的日语》初级 I（第 1–25 课）推进 N5 基础；之后补充 N4 语法、词汇、阅读和听力。JLPT 等级与教材课次并非严格一一对应。</div>
+</section>
+<section id="map" class="hidden"><div class="top"><h1>🗺️ 闯关地图</h1><div class="stats"><div class="stat">⚡ <span id="xpMap">0</span> XP</div></div></div><p class="muted">完成当前关卡解锁下一关。也可以通过阶段能力测试，证明已掌握的内容并跳过对应基础课程。</p>
+<div class="panel" style="margin:16px 0 18px"><h3>🚀 能力测试 · 考过即可跳级</h3><p class="muted">每套 10 题，答对至少 8 题（80%）即可跳过前置课程。测试不扣生命值；未通过可以重新挑战。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><div class="day-card"><b>🌱 N5 入门测试</b><span class="smallnote">通过后跳过五十音基础入门 5 关，直接从 N5 主线开始。</span><button class="primary" style="margin-top:12px;width:100%" id="placementN5Btn" onclick="startPlacementExam('N5')">参加 N5 跳级考试</button></div><div class="day-card"><b>🎓 N4 进阶测试</b><span class="smallnote">通过后跳过基础入门与 N5 主线共 30 关，直接进入 N4。</span><button class="primary" style="margin-top:12px;width:100%" id="placementN4Btn" onclick="startPlacementExam('N4')">参加 N4 跳级考试</button></div></div><div id="placementArea"></div></div><div id="lessonMap"></div></section>
+<section id="kana" class="hidden"><div class="top"><h1>あ 五十音练习室</h1><span class="muted">点击假名听发音</span></div><div class="tabs"><button class="tab active" onclick="kanaMode('hira',this)">平假名</button><button class="tab" onclick="kanaMode('kata',this)">片假名</button><button class="tab" onclick="kanaMode('quiz',this)">认读挑战</button></div><div id="kanaContent"></div></section>
+<section id="vocab" class="hidden"><div class="top"><h1>📚 单词记忆卡</h1><div class="stats"><div class="stat">待复习 <span id="dueCount">0</span></div></div></div><p class="muted">主动回忆比反复看更有效。翻卡后选择是否记住，系统会安排下次复习。</p><div id="flashArea"></div><div class="actions" style="max-width:560px;margin:15px auto"><button class="secondary" onclick="prevCard()">上一张</button><span class="muted" id="cardIndex">1 / 20</span><button class="secondary" onclick="nextCard()">下一张</button></div><div class="actions" style="max-width:560px;margin:15px auto"><button class="outline" onclick="rateCard(false)">还不熟悉</button><button class="primary" onclick="rateCard(true)">记住了 ✓</button></div><div class="panel" style="margin-top:20px"><h3>📖 本阶段词汇表</h3><div id="vocabList"></div></div></section>
+<section id="review" class="hidden"><div class="top"><h1>🔁 错题与复习</h1></div><div class="panel"><p class="muted">做错的题会自动收集在这里。复习后再挑战一次。</p><div id="mistakes"></div></div></section>
+<section id="practice" class="hidden"><div class="top"><h1>🎧 听力与阅读训练</h1><div class="stats"><div class="stat">听力 · 阅读 · 语境</div></div></div><div class="grid"><div class="panel"><h3>🎧 听力理解</h3><p class="muted">先听日语句子，再选择你听到的意思。可重复播放。</p><div id="listenArea"></div></div><div class="panel"><h3>📖 短文阅读</h3><p class="muted">从短篇生活场景开始，练习抓取关键信息。</p><div id="readingArea"></div></div></div><div class="notice">语音由设备浏览器的日语语音合成提供，音色和自然度取决于设备是否安装日语语音。它适合入门听辨，不等同于 JLPT 官方听力音源。</div></section><section id="exam" class="hidden"><div class="top"><h1>🏆 JLPT 模拟练习</h1></div><div class="grid"><div class="panel"><h3>JLPT N5 · 基础检测</h3><p class="muted">词汇、语法、阅读基础混合练习</p><b>10 道题 · 建议 10 分钟</b><p class="muted">完成后查看正确率与薄弱点。</p><button class="primary" onclick="startExam('N5')">开始 N5 练习</button></div><div class="panel"><h3>JLPT N4 · 进阶检测</h3><p class="muted">常见语法、动词变化、短文理解</p><b>10 道题 · 建议 12 分钟</b><p class="muted">建议先完成 N5 核心课程。</p><button class="primary" onclick="startExam('N4')">开始 N4 练习</button></div></div><div id="examArea"></div><div class="notice">这是学习用原创练习，不是官方 JLPT 真题，也不代表正式考试评分。正式 JLPT 还包括独立的听力、语言知识和阅读部分。</div></section>
+<section id="play" class="hidden"><div class="lesson-view"><div class="lessonhead"><button class="secondary" onclick="showPage('map')">✕ 退出</button><b id="lessonTitle">课程</b><span id="stepCount" class="muted"></span></div><div class="bar"><i id="lessonBar"></i></div><div class="qtype" id="qtype">知识点小测</div><div class="question" id="question"></div><div class="qhint" id="qhint"></div><div class="answers" id="answers"></div><div id="feedback"></div><div class="actions"><span class="muted" id="xpHint">答对获得 +10 XP</span><button class="primary" id="checkBtn" onclick="checkAnswer()">检查答案</button></div></div></section>
+<section id="complete" class="hidden"><div class="lesson-view panel result"><div class="trophy">🏆</div><h1 id="completeTitle">课程通关！</h1><p class="muted" id="completeText"></p><h2 id="completeXP">+50 XP</h2><button class="primary" onclick="showPage('map')">返回闯关地图</button></div></section>
+<section id="plan" class="hidden"><div class="top"><h1>📅 我的学习计划</h1><span class="muted">离线保存 · 自动记录</span></div><div class="grid"><div class="panel"><h3>🎯 每日目标</h3><p class="muted">设定每天想获得的学习 XP，完成课程、单词和练习都会累计。</p><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><label for="dailyGoal">每日目标</label><select id="dailyGoal" onchange="setDailyGoal(this.value)"><option value="20">20 XP · 轻量</option><option value="40">40 XP · 标准</option><option value="60">60 XP · 挑战</option><option value="100">100 XP · 冲刺</option></select><b id="dailyProgressText">0 / 40 XP</b></div><div class="meter"><i id="dailyMeter" style="width:0%"></i></div><div class="smallnote">每天建议 15–25 分钟：复习旧词、学习一关、做几道听力或阅读题。</div></div><div class="panel"><h3>🧠 智能复习队列</h3><p>到期单词会优先出现；答错的课程题会进入错题本。</p><div class="stats"><div class="stat"><b id="dueWords">0</b><span>今日待复习词</span></div><div class="stat"><b id="mistakeTotal">0</b><span>待复习错题</span></div></div><button class="primary" onclick="showPage('vocab')">开始单词复习 →</button></div></div><div class="panel" style="margin-top:14px"><h3>🗓️ 七日学习安排</h3><div id="weeklyPlan" class="plan-grid"></div></div><div class="panel" style="margin-top:14px"><h3>💾 离线数据与备份</h3><p class="muted">课程内容直接包含在本网页中，不需要联网。学习记录保存在本机浏览器；换手机或清理浏览器数据前，请先导出备份。</p><div class="toolrow"><button class="secondary" onclick="exportProgress()">导出学习进度</button><button class="secondary" onclick="document.getElementById('importProgressFile').click()">导入学习进度</button><input id="importProgressFile" class="backup-input" type="file" accept="application/json" onchange="importProgress(event)"></div><p class="smallnote">建议将本 HTML 文件和进度备份都保存在 iPhone「文件」App。离线语音朗读使用设备自带的日语语音；若设备没有可用日语语音，朗读功能可能不可用。</p></div></section></main></div>
+<script>
+const kanaRows=[
+['あ','い','う','え','お','a','i','u','e','o'],['か','き','く','け','こ','ka','ki','ku','ke','ko'],['さ','し','す','せ','そ','sa','shi','su','se','so'],['た','ち','つ','て','と','ta','chi','tsu','te','to'],['な','に','ぬ','ね','の','na','ni','nu','ne','no'],['は','ひ','ふ','へ','ほ','ha','hi','fu','he','ho'],['ま','み','む','め','も','ma','mi','mu','me','mo'],['や','','ゆ','','よ','ya','','yu','','yo'],['ら','り','る','れ','ろ','ra','ri','ru','re','ro'],['わ','','','','を','wa','','','','wo'],['ん','','','','','n','','','','']];
+const kataRows=[
+['ア','イ','ウ','エ','オ','a','i','u','e','o'],['カ','キ','ク','ケ','コ','ka','ki','ku','ke','ko'],['サ','シ','ス','セ','ソ','sa','shi','su','se','so'],['タ','チ','ツ','テ','ト','ta','chi','tsu','te','to'],['ナ','ニ','ヌ','ネ','ノ','na','ni','nu','ne','no'],['ハ','ヒ','フ','ヘ','ホ','ha','hi','fu','he','ho'],['マ','ミ','ム','メ','モ','ma','mi','mu','me','mo'],['ヤ','','ユ','','ヨ','ya','','yu','','yo'],['ラ','リ','ル','レ','ロ','ra','ri','ru','re','ro'],['ワ','','','','ヲ','wa','','','','wo'],['ン','','','','','n','','','','']];
+const vocab=[
+['わたし','我','代词'],['あなた','你','代词'],['学生（がくせい）','学生','名词'],['先生（せんせい）','老师','名词'],['会社員（かいしゃいん）','公司职员','名词'],['友達（ともだち）','朋友','名词'],['本（ほん）','书','名词'],['辞書（じしょ）','词典','名词'],['学校（がっこう）','学校','名词'],['会社（かいしゃ）','公司','名词'],['今（いま）','现在','时间'],['明日（あした）','明天','时间'],['毎日（まいにち）','每天','时间'],['食べます（たべます）','吃','动词'],['飲みます（のみます）','喝','动词'],['行きます（いきます）','去','动词'],['来ます（きます）','来','动词'],['帰ります（かえります）','回去','动词'],['見ます（みます）','看','动词'],['聞きます（ききます）','听／问','动词'],['大きい（おおきい）','大','い形容词'],['小さい（ちいさい）','小','い形容词'],['新しい（あたらしい）','新','い形容词'],['静か（しずか）','安静','な形容词'],['便利（べんり）','方便','な形容词'],['昨日（きのう）','昨天','时间'],['週末（しゅうまつ）','周末','时间'],['買います（かいます）','买','动词'],['作ります（つくります）','制作','动词'],['勉強します（べんきょうします）','学习','动词'],['早い（はやい）','早／快','い形容词'],['忙しい（いそがしい）','忙','い形容词'],['病院（びょういん）','医院','名词'],['駅（えき）','车站','名词'],['旅行（りょこう）','旅行','名词']];
+const lessonData=[
+['基础','五十音：あ行・か行','认识平假名发音，迈出第一步','あ',[
+['あ 的读音是？','a','i','u','e','a','あ 读作 a。'],['か 的读音是？','ka','sa','ta','na','ka','か行第一个音是 ka。'],['「い」对应哪个罗马音？','e','i','o','a','i','い 读作 i。'],['「く」的读音是？','ku','ke','ko','ki','ku','く 读作 ku。'],['下面哪个是「さ」？','き','さ','ち','ぬ','さ','さ行第一个假名是 さ（sa）。']]],
+['基础','五十音：さ行・た行','继续认识平假名，注意特殊读音','き',[
+['「し」读作？','shi','chi','tsu','su','shi','し 的读音是 shi。'],['「ち」读作？','ta','chi','tsu','te','chi','ち 读作 chi。'],['「つ」读作？','su','tsu','shi','fu','tsu','つ 读作 tsu。'],['哪个是假名「せ」？','せ','そ','さ','し','せ','せ 读作 se。'],['「と」的读音是？','to','ta','te','chi','to','と 读作 to。']]],
+['基础','五十音：な行～ん','完成平假名主表，认识ん','ん',[
+['「ね」读作？','ne','na','ni','no','ne','ね 读作 ne。'],['「ふ」读作？','fu','hu','ha','he','fu','ふ 的常见罗马音为 fu。'],['「や」读作？','ya','yu','yo','wa','ya','や 读作 ya。'],['「を」在现代日语中常见读音是？','wo','wa','o','u','o','助词「を」通常读作 o。'],['「ん」表示？','n 音','m 音','长音','促音','n 音','ん 是拨音。']]],
+['基础','片假名入门','认识外来语常用的片假名','ア',[
+['「ア」读作？','a','i','u','e','a','ア 是「あ」对应的片假名。'],['「コーヒー」是什么意思？','茶','咖啡','牛奶','水','咖啡','コーヒー是咖啡。'],['「テレビ」是什么意思？','电视','电话','电脑','电影','电视','テレビ来自外来语 television。'],['「ホテル」是什么意思？','医院','酒店','学校','车站','酒店','ホテル是酒店。'],['片假名最常用于书写？','外来语','所有助词','汉字读音','句末标点','外来语','片假名常用于外来语、拟声词等。']]],
+['基础','打招呼与自我介绍','问候、感谢、初次见面','👋',[
+['「おはようございます」是什么意思？','早上好','晚上好','再见','谢谢','早上好','礼貌的早晨问候。'],['初次见面常说：','さようなら','はじめまして','おやすみなさい','いただきます','はじめまして','はじめまして = 初次见面。'],['「わたし」是什么意思？','你','老师','我','朋友','我','わたし 是“我”。'],['「ありがとうございます」表示：','对不起','谢谢','请进','晚安','谢谢','ありがとうございます 是礼貌的“谢谢”。'],['「学生」的读音是？','せんせい','がくせい','かいしゃいん','ともだち','がくせい','学生读作 がくせい。']]],
+['N5','第1课：名词句与自我介绍','です／じゃありません／は／も／の','🧑‍🎓',[
+['わたし ___ 学生です。','は','を','に','で','は','は 标记句子的主题。'],['ミラーさんは会社員です。是什么意思？','米勒先生是公司职员','米勒先生不是学生','米勒先生在公司','米勒先生是老师','米勒先生是公司职员','会社員（かいしゃいん）是公司职员。'],['わたしも学生です。中的「も」表示：','也','在','从','和','也','も 有“也”的意思。'],['これは ___ 本です。','わたしの','わたしは','わたしを','わたしに','わたしの','名词 + の 表示所属。'],['学生じゃありません 表示：','是学生','不是学生','也是学生','曾经是学生','不是学生','じゃありません 是名词句的礼貌否定。']]],
+['N5','第2课：これ・それ・あれ','指示词、これ／それ／あれ、何','📦',[
+['靠近说话人的物品用：','これ','それ','あれ','どれ','これ','これ 指离说话人近的东西。'],['「それは何ですか」是什么意思？','这是什么？','那是什么？（靠近听话人）','那边是什么？','哪个是？','那是什么？（靠近听话人）','それ 指靠近听话人的东西。'],['「辞書」的意思是：','杂志','词典','报纸','书桌','词典','辞書（じしょ）是词典。'],['「あれ」指：','离说话人近','离听话人近','离双方都远','不知道哪个','离双方都远','あれ 指离双方都远的东西。'],['「この本」的意思是：','那本书','这本书','哪本书','我的书','这本书','この + 名词，表示“这个……”。']]],
+['N5','第3课：地点与场所','ここ／そこ／あそこ／どこ','📍',[
+['说话人所在位置用：','ここ','そこ','あそこ','どこ','ここ','ここ = 这里。'],['「トイレはどこですか」是在问：','厕所是谁的？','厕所在哪里？','厕所是什么？','厕所几点开？','厕所在哪里？','どこ 用于询问地点。'],['「会社」的意思是：','学校','公司','车站','医院','公司','会社（かいしゃ）是公司。'],['「あそこ」表示：','这里','离双方都远','离听者近','哪里','离双方都远','あそこ 指离双方都远的地点。'],['こちら 是 ここ 的：','随意说法','礼貌说法','过去式','否定式','礼貌说法','こちら 是更礼貌的方位表达。']]],
+['N5','第4课：时间与动词ます','时间表达、起きます、働きます','⏰',[
+['「今」读作：','いま','あした','きのう','まいにち','いま','今（いま）是现在。'],['毎日 7時 ___ 起きます。','に','を','で','へ','に','具体时刻后常用 に。'],['「働きます」是什么意思？','学习','工作','休息','睡觉','工作','働きます 是工作。'],['「何時」是在问：','几个人','几点','多少钱','哪一天','几点','何時（なんじ）询问时间。'],['学校へ行きます。中的「へ」表示：','动作对象','方向／目的地','所属','原因','方向／目的地','へ 表示移动方向。']]],
+['N5','第5课：移动与交通','行きます／来ます／帰ります、交通工具で','🚃',[
+['「電車」的意思是：','电车／火车','自行车','飞机','出租车','电车／火车','電車（でんしゃ）是电车。'],['バス ___ 学校へ行きます。','で','に','を','の','で','交通工具后使用 で。'],['「来週」是什么意思？','上周','下周','今天','明年','下周','来週（らいしゅう）是下周。'],['うち ___ 帰ります。','へ','を','で','が','へ','へ 标记移动方向。'],['「友達」读作：','ともだち','せんせい','かぞく','がくせい','ともだち','友達（ともだち）是朋友。']]],
+['N5','第6课：日常动作与を','宾语助词を、食べます、飲みます','🍙',[
+['パン ___ 食べます。','を','に','へ','が','を','を 标记他动词的宾语。'],['「飲みます」是什么意思？','吃','喝','看','听','喝','飲みます（のみます）是喝。'],['コーヒーを ___。','飲みます','行きます','来ます','あります','飲みます','咖啡搭配动词“喝”。'],['「映画を見ます」是什么意思？','看电影','拍电影','去电影院','喜欢电影','看电影','見ます（みます）是看。'],['何をしますか。是在问：','在哪里做？','做什么？','谁来做？','什么时候做？','做什么？','何をしますか = 做什么？']]],
+['N5','第7课：工具与给予','で（工具）、あげます／もらいます','🎁',[
+['はし ___ ご飯を食べます。','で','に','を','へ','で','工具、手段后常用 で。'],['「あげます」常见意思是：','给（别人）','收到','借入','归还','给（别人）','あげます 表示给予。'],['友達にプレゼントを ___。','あげます','あります','います','行きます','あげます','给朋友礼物用 あげます。'],['「もらいます」是什么意思？','给出','收到','看见','制作','收到','もらいます 表示得到、收到。'],['日本語で手紙を書きます。意思是：','用日语写信','寄信到日本','读日语信','翻译信件','用日语写信','で 可以表示使用的工具或语言。']]],
+['N5','第8课：形容词','い形容词／な形容词、描述事物','🌸',[
+['「大きい」是什么意思？','小','大','新','旧','大','大きい 是“大”。'],['静か ___ 町です。','な','い','の','に','な','な形容词修饰名词时用 な。'],['「この店は有名です」中的有名是：','い形容词','な形容词','动词','助词','な形容词','有名（ゆうめい）是な形容词。'],['「高くないです」表示：','很贵','不贵','比较贵','以前贵','不贵','い形容词否定：去い + くないです。'],['「きれいな花」是什么意思？','漂亮的花','脏的花','大的花','红色的花','漂亮的花','きれい 是な形容词，注意不是い形容词。']]],
+['N5','第9课：喜欢与能力','好き／嫌い／上手／わかります','❤️',[
+['わたしは音楽 ___ 好きです。','が','を','へ','で','が','好きです 前常用 が 标记对象。'],['「わかります」是什么意思？','知道／明白','忘记','喜欢','等待','知道／明白','わかります 表示理解、明白。'],['日本語が上手です。意思是：','日语很好','不懂日语','教日语','学习日语','日语很好','上手（じょうず）表示擅长。'],['「嫌い」是什么意思？','喜欢','讨厌／不喜欢','擅长','重要','讨厌／不喜欢','嫌い（きらい）表示不喜欢。'],['どんな音楽が好きですか。是在问：','喜欢什么样的音乐？','音乐在哪里？','谁在听音乐？','音乐多少钱？','喜欢什么样的音乐？','どんな + 名词 询问种类或性质。']]],
+['N5','第10课：あります／います','存在句、位置表达','🏠',[
+['机の上に本が ___。','あります','います','します','なります','あります','无生命物体用 あります。'],['公園に子どもが ___。','あります','います','です','します','います','人和动物等有生命者用 います。'],['「右」读作：','みぎ','ひだり','うえ','した','みぎ','右（みぎ）是右边。'],['猫は箱の中にいます。意思是：','猫在箱子里','猫在箱子上','猫不在家','箱子里有书','猫在箱子里','中（なか）是里面。'],['「近く」是什么意思？','附近','远处','上面','下面','附近','近く（ちかく）表示附近。']]],
+['N5','第11课：数量与频率','量词、どのくらい、频率副词','🔢',[
+['りんごを三つ買いました。买了几个苹果？','一个','两个','三个','四个','三个','三つ（みっつ）是三个。'],['「毎週」是什么意思？','每天','每周','每月','每年','每周','毎週（まいしゅう）是每周。'],['日本に ___ いますか。','どのくらい','どこ','だれ','何時','どのくらい','どのくらい 询问时间或程度。'],['「一週間に二回」是什么意思？','一天两次','一周两次','两周一次','每月两次','一周两次','一週間に二回 = 每周两次。'],['「たくさん」是什么意思？','一点也不','很多','很少','偶尔','很多','たくさん 表示很多。']]],
+['N5','第12课：过去与比较','形容词过去式、比较句','⚖️',[
+['昨日は暑 ___ です。','かった','くて','い','くない','かった','暑い 的过去式是 暑かったです。'],['AはBより大きいです。意思是：','A比B大','B比A大','A和B一样大','A最小','A比B大','より 表示比较基准。'],['「一番」是什么意思？','最','更','稍微','一样','最','一番（いちばん）表示最……。'],['昨日は暇じゃありませんでした。表示：','昨天很闲','昨天不闲','今天不闲','明天有空','昨天不闲','な形容词过去否定：じゃありませんでした。'],['どちらが好きですか。是在问：','喜欢哪一个？','在哪里？','多少钱？','谁喜欢？','喜欢哪一个？','どちら 用于两者之间的选择。']]],
+['N5','第13课：想要与愿望','ほしい、たい形、に行きます','🎯',[
+['水が ___ です。','ほしい','たい','ます','でした','ほしい','ほしいです 表示想要某物。'],['日本へ行き ___ です。','たい','ほしい','ながら','そう','たい','动词ます去ます + たいです 表示想做。'],['映画を見に行きます。意思是：','去看电影','在家看电影','不看电影','电影来了','去看电影','动词ます去ます + に行きます 表示去做某事。'],['「休みたい」是什么意思？','想休息','正在休息','不休息','休息过了','想休息','休みます → 休みたい。'],['何がほしいですか。是在问：','想要什么？','想去哪里？','想见谁？','什么时候？','想要什么？','何がほしいですか = 想要什么？']]],
+['N5','第14课：て形与请求','て形入门、てください、ています','🧩',[
+['「書きます」的て形是：','書いて','書って','書きて','書んで','書いて','五段动词き结尾通常变为いて。'],['ちょっと待ってください。意思是：','请稍等','请进来','请写下来','请不要等','请稍等','て形 + ください 表示请求。'],['「食べます」的て形是：','食べて','食って','食びて','食べって','食べて','二类动词去ます加て。'],['今、何をしていますか。是在问：','现在正在做什么？','昨天做了什么？','想做什么？','在哪里做？','现在正在做什么？','て形 + います 可表示正在进行。'],['窓を開けてください。意思是：','请关窗','请开窗','请擦窗','请看窗外','请开窗','開ける（あける）是打开。']]],
+['N5','第15课：许可与禁止','てもいいです、てはいけません','🚦',[
+['ここで写真を撮ってもいいです。表示：','可以在这里拍照','不能拍照','必须拍照','不要拍照','可以在这里拍照','てもいいです 表示许可。'],['ここで食べてはいけません。表示：','可以吃','不可以吃','想吃','吃过了','不可以吃','てはいけません 表示禁止。'],['「入ってもいいですか」是在问：','可以进去吗？','在哪里进去？','谁进去了？','不要进去吗？','可以进去吗？','て形 + もいいですか 用于请求许可。'],['「使います」的て形是：','使って','使いて','使んで','使て','使って','う／つ／る结尾五段动词变促音て。'],['ここに座ってください。意思是：','请坐这里','请站起来','请离开这里','请不要坐','请坐这里','座る（すわる）的て形是座って。']]],
+['N5','第16课：动作顺序与状态','て形连接、ています状态','🪜',[
+['朝起きて、顔を洗います。表示：','起床后洗脸','洗脸后起床','不洗脸','正在睡觉','起床后洗脸','て形可以连接连续动作。'],['「結婚しています」通常表示：','已婚状态','正在结婚仪式','想结婚','没结婚','已婚状态','ています也可表示持续状态。'],['「立ちます」的て形是：','立って','立いて','立んで','立て','立って','つ结尾变促音て。'],['ドアを開けて、入ります。意思是：','开门后进去','进去后关门','不开门','站在门外','开门后进去','て形连接动作顺序。'],['「住んでいます」表示：','住在某处','正在搬家','想居住','以前住过','住在某处','住む → 住んでいます，表示居住状态。']]],
+['N5','第17课：ない形与义务','ないでください、なければなりません','🚫',[
+['「行きます」的ない形是：','行かない','行きない','行くない','行ってない','行かない','行く → 行かない。'],['ここでタバコを吸わないでください。表示：','请不要在这里吸烟','可以吸烟','正在吸烟','必须吸烟','请不要在这里吸烟','ないでください 表示请求不要做。'],['毎日勉強しなければなりません。表示：','必须每天学习','不用学习','想学习','已经学习','必须每天学习','なければなりません 表示义务。'],['「食べない」的意思是：','不吃','吃了','想吃','正在吃','不吃','ない形表示否定。'],['早く寝なければなりません。意思是：','必须早点睡','不能睡','不想睡','睡得很早','必须早点睡','寝る → 寝なければなりません。']]],
+['N5','第18课：辞书形与能力','ことができます、趣味は～ことです','📖',[
+['「食べます」的辞书形是：','食べる','食べて','食べない','食べた','食べる','食べます → 食べる。'],['日本語を話すことができます。表示：','会说日语','正在说日语','不说日语','想学日语','会说日语','辞书形 + ことができます 表示能力。'],['趣味は音楽を聞くことです。表示：','爱好是听音乐','正在听音乐','不喜欢音乐','音乐很好','爱好是听音乐','辞书形 + ことです 可说明爱好。'],['「泳ぎます」的辞书形是：','泳ぐ','泳いで','泳がない','泳ぎた','泳ぐ','泳ぎます → 泳ぐ。'],['ピアノを弾くことができます。表示：','会弹钢琴','想买钢琴','正在弹琴','不会弹琴','会弹钢琴','ことができます 表示能做某事。']]],
+['N5','第19课：た形与经验','た形、たことがあります、たり～たり','🔁',[
+['「行きます」的た形是：','行った','行いて','行んだ','行きた','行った','行く 是特殊音便：行った。'],['日本へ行ったことがあります。表示：','去过日本','要去日本','正在去日本','没去日本','去过日本','たことがあります 表示经历。'],['日曜日は本を読んだり、映画を見たりします。表示：','周日看看书、看看电影等','周日只看书','周日不出门','每天看电影','周日看看书、看看电影等','たり～たりします列举代表性动作。'],['「食べます」的た形是：','食べた','食べって','食べて','食べない','食べた','二类动词去ます加た。'],['「ことがあります」前面接：','た形','ます形','て形','ない形','た形','た形 + ことがあります 表示曾经做过。']]],
+['N5','第20课：普通形入门','普通体与礼貌体的切换','💬',[
+['「行きます」的普通形现在肯定是：','行く','行った','行かない','行って','行く','行きます → 行く。'],['「食べません」的普通形是：','食べない','食べる','食べた','食べて','食べない','礼貌否定变普通否定：食べない。'],['「高かったです」的普通形是：','高かった','高い','高くない','高くて','高かった','い形容词过去肯定普通形去です。'],['「学生です」的普通形是：','学生だ','学生じゃない','学生だった','学生でした','学生だ','名词现在肯定普通形常用 だ。'],['普通形常用于：','朋友间对话、普通体表达','所有正式演讲','只用于过去','只用于命令','朋友间对话、普通体表达','普通形是日常会话和从句的重要基础。']]],
+['N5','第21课：と思います／と言います','表达想法与引用','💭',[
+['明日は雨が降ると思います。表示：','我认为明天会下雨','明天已经下雨','不喜欢下雨','明天不出门','我认为明天会下雨','普通形 + と思います 表示个人判断。'],['田中さんは来ないと言いました。表示：','田中说他不来','田中说他来了','田中不知道','田中正在来','田中说他不来','普通形 + と言いました 表示引用内容。'],['「思います」是什么意思？','认为／想','忘记','等待','听见','认为／想','思う（おもう）是想、认为。'],['彼は学生だと思います。中的 だ 是：','名词普通形判断','过去式','否定','助词','名词普通形判断','学生です 的普通形为 学生だ。'],['「と言います」常用于：','引用说的话','表示地点','表示数量','表示愿望','引用说的话','と 可标记引用内容。']]],
+['N5','第22课：名词修饰','用句子修饰名词','📝',[
+['昨日買った本，意思是：','昨天买的书','明天买书','正在买书','书卖完了','昨天买的书','普通形句子可以放在名词前修饰名词。'],['私が住んでいる町，意思是：','我住着的城市','我去过的城市','我想去的城市','我的家人','我住着的城市','住んでいる 修饰后面的町。'],['日本で撮った写真，意思是：','在日本拍的照片','日本的相机','要去日本拍照','照片在日本','在日本拍的照片','撮った 是拍摄的过去普通形。'],['名词修饰语通常放在名词的：','前面','后面','句首固定位置','句尾','前面','日语修饰语通常位于被修饰名词之前。'],['「読む人」是什么意思？','读书的人','读过的书','想读书','不读的人','读书的人','読む（读）修饰 人。']]],
+['N5','第23课：とき／と','时间与条件表达','⌛',[
+['子どものとき，表示：','小时候','孩子以后','现在孩子','明天','小时候','名词 + のとき 表示……的时候。'],['暇なとき、映画を見ます。表示：','有空时看电影','没空时看电影','电影很闲','昨天看电影','有空时看电影','な形容词 + なとき。'],['春になると、暖かくなります。表示：','一到春天就变暖','春天已经结束','春天不暖和','想去春天','一到春天就变暖','と 可表示自然、必然发生的结果。'],['「若いとき」是什么意思？','年轻的时候','老的时候','昨天','下周','年轻的时候','い形容词普通形 + とき。'],['家に帰ると、電話がありました。中的 と 表示：','一……就……','因为','虽然','但是','一……就……','と 可表示前项发生后出现后项。']]],
+['N5','第24课：くれます／てもらいます','给予、接受帮助','🤝',[
+['友達が本をくれました。表示：','朋友给了我书','我给朋友书','朋友买书','朋友借书','朋友给了我书','くれます 表示别人给说话人或说话人一方东西。'],['先生に教えてもらいました。表示：','请老师教我／得到老师指导','我教老师','老师没教我','老师来学校','请老师教我／得到老师指导','てもらいます 表示接受他人的帮助。'],['「手伝います」是什么意思？','帮忙','等待','休息','搬家','帮忙','手伝う（てつだう）是帮忙。'],['母が料理を作ってくれました。表示：','妈妈为我做了饭','我给妈妈做饭','妈妈不做饭','妈妈买了饭','妈妈为我做了饭','てくれます 表示别人为我方做某事。'],['「教えて」来自哪个动词？','教えます','習います','話します','聞きます','教えます','教えます 的て形是 教えて。']]],
+['N5','第25课：たら／ても','条件与让步表达','🌦️',[
+['雨が降ったら、行きません。表示：','如果下雨就不去','因为下雨去了','虽然下雨也去','下雨之前去','如果下雨就不去','たら 表示假定条件。'],['高くても買います。表示：','即使贵也买','太贵不买','便宜就买','以前买过','即使贵也买','ても 表示即使……也……。'],['「忙しかったら」是什么意思？','如果忙的话','因为忙','虽然忙','不忙','如果忙的话','い形容词过去形 + ら。'],['日曜日でも働きます。表示：','即使星期天也工作','星期天不工作','只在星期天工作','星期天休息','即使星期天也工作','名词 + でも 可表示即使……也……。'],['たら形的核心含义是：','如果／……之后','正在','必须','禁止','如果／……之后','たら 可表示条件或先后顺序。']]],
+['N4','N4起步：可能形','表示能力、可能与许可','🔓',[
+['「食べます」的可能形是：','食べられます','食べさせます','食べて','食べない','食べられます','二类动词可能形：去る + られる。'],['日本語が話せます。表示：','会说日语','正在说日语','想学日语','不说日语','会说日语','話す → 話せる（可能形）。'],['「来られます」的意思是：','能够来','不能来','正在来','想来','能够来','来る 的可能形为 来られる。'],['可能形前常用哪个助词标记能力对象？','が','を','へ','で','が','可能形常用 が 标记能力对象。'],['泳げません。表示：','不会游泳','正在游泳','想游泳','游过泳','不会游泳','泳ぐ → 泳げる，否定为 泳げない。']]],
+['N4','N4语法：ながら／前に／あとで','动作同时发生与先后顺序','🔀',[
+['音楽を聞きながら勉強します。表示：','一边听音乐一边学习','听完音乐再学习','不听音乐','学习音乐','一边听音乐一边学习','ます形去ます + ながら 表示同时进行。'],['寝る前に歯を磨きます。表示：','睡觉前刷牙','睡觉后刷牙','不刷牙','正在刷牙','睡觉前刷牙','辞书形 + 前に 表示……之前。'],['食事のあとで散歩します。表示：','吃饭后散步','吃饭前散步','边吃边散步','不散步','吃饭后散步','名词 + のあとで 表示……之后。'],['「ながら」连接的两个动作通常：','同一主体同时进行','不同主体同时进行','只表示过去','表示禁止','同一主体同时进行','ながら 的两个动作一般由同一主体完成。'],['宿題をしたあとで、寝ます。表示：','做完作业后睡觉','睡觉后做作业','不做作业','正在做作业','做完作业后睡觉','た形 + あとで 表示做完……之后。']]],
+['N4','N4语法：そうです（样态）','根据外观作出判断','👀',[
+['このケーキはおいしそうです。表示：','这个蛋糕看起来很好吃','听说蛋糕好吃','蛋糕不好吃','吃完蛋糕了','这个蛋糕看起来很好吃','い形容词去い + そうです 表示样态。'],['雨が降りそうです。表示：','看起来要下雨','听说下雨了','正在下雨','雨停了','看起来要下雨','动词ます去ます + そうです 表示看起来即将发生。'],['「元気そう」是什么意思？','看起来精神很好','听说很忙','不舒服','非常安静','看起来精神很好','な形容词词干 + そう。'],['おいしい → おいしそう，去掉了：','い','です','そう','な','い','い形容词接样态そう时去掉词尾い。'],['「そうです」也可以表示：','看起来……（样态）','只能表示过去','只能表示命令','只能表示地点','看起来……（样态）','注意与传闻用法区分。']]],
+['N4','N4语法：と思います／かもしれません','推测与表达意见','💡',[
+['彼は来ると思います。表示：','我认为他会来','他已经来了','他不能来','我让他来','我认为他会来','普通形 + と思います 表示意见或判断。'],['明日は雪かもしれません。表示：','明天也许会下雪','明天一定下雪','昨天下雪了','不可能下雪','明天也许会下雪','普通形 + かもしれません 表示可能性。'],['「たぶん」是什么意思？','大概','绝对','从不','已经','大概','たぶん 常与推测表达搭配。'],['忙しいかもしれません。表示：','也许很忙','一定很忙','以前很忙','不忙','也许很忙','かもしれません 表示不确定推测。'],['「意見」读作：','いけん','いみ','いしゃ','いえ','いけん','意見（いけん）是意见。']]],
+['N4','N4语法：なければならない／なくてもいい','义务与不必','⚖️',[
+['薬を飲まなければなりません。表示：','必须吃药','不必吃药','不能吃药','想吃药','必须吃药','なければなりません 表示必须。'],['明日は来なくてもいいです。表示：','明天不来也可以','明天必须来','明天不能来','明天想来','明天不来也可以','なくてもいい 表示不做也可以。'],['「しなければなりません」来自：','します','来ます','行きます','食べます','します','する 的义务表达是 しなければなりません。'],['宿題をしなくてもいいです。表示：','不做作业也可以','必须做作业','不能做作业','正在做作业','不做作业也可以','なくてもいい 表示没有必要。'],['义务表达的意思是：','必须做','可以不做','禁止做','曾经做过','必须做','表示必须履行某事。']]],
+['N4','N4语法：受身形入门','被动表达与动作承受者','🪞',[
+['「ほめます」的受身形是：','ほめられます','ほめさせます','ほめて','ほめない','ほめられます','二类动词受身形：去る + られる。'],['私は先生にほめられました。表示：','我被老师表扬了','我表扬了老师','老师批评我','我见了老师','我被老师表扬了','受身句用 に 标记动作发出者。'],['「書かれます」来自：','書きます','読みます','見ます','食べます','書きます','書く → 書かれる。'],['弟にケーキを食べられました。表示：','蛋糕被弟弟吃掉了（我受影响）','我给弟弟蛋糕','弟弟做蛋糕','我吃了蛋糕','蛋糕被弟弟吃掉了（我受影响）','间接受身可表达说话人受到影响。'],['受身形主要表达：','被……','让别人做……','能够做……','想做……','被……','受身形表示动作承受。']]],
+['N4','N4语法：使役形入门','让某人做某事','🎛️',[
+['「食べます」的使役形是：','食べさせます','食べられます','食べて','食べない','食べさせます','二类动词使役形：去る + させる。'],['母は子どもに野菜を食べさせます。表示：','妈妈让孩子吃蔬菜','孩子让妈妈吃蔬菜','妈妈不吃蔬菜','孩子买蔬菜','妈妈让孩子吃蔬菜','使役句表达让／使某人做某事。'],['「行かせます」来自：','行きます','来ます','します','見ます','行きます','行く → 行かせる。'],['先生は学生を立たせました。表示：','老师让学生站起来','学生让老师站起来','老师坐下了','学生不来','老师让学生站起来','立つ 的使役形是立たせる。'],['使役形的核心含义是：','让／使某人做','被某人做','能够做','不可以做','让／使某人做','使役形表达使某人做某事。']]]
+];
+
+
+// N4 扩展主线：围绕《大家的日语》初级 II 常见表达与 JLPT N4 高频能力点编排
+lessonData.push(
+['N4','第18课：辞书形与能力表达','辞书形、ことができます、趣味は〜ことです','📘',[
+['「食べます」的辞书形是？','食べる','食べて','食べた','食べない','食べる','二类动词去ます加る，成为辞书形。'],
+['日本語を話すことができます。表示：','会说日语','正在说日语','想学日语','不说日语','会说日语','辞书形 + ことができます表示能力或可能。'],
+['趣味は本を読むことです。表示：','爱好是读书','正在读书','想买书','书很有趣','爱好是读书','动词辞书形 + ことです可名词化说明爱好。'],
+['「泳ぎます」的辞书形是？','泳ぐ','泳いで','泳いだ','泳がない','泳ぐ','五段动词ます形还原为辞书形：泳ぎます→泳ぐ。'],
+['「できます」最接近的意思是？','能够／会','必须','禁止','已经','能够／会','できます表示能力、完成或可行。']]],
+['N4','第19课：た形与经验','た形、たことがあります、たり〜たりします','🧳',[
+['「行きます」的た形是？','行った','行いて','行きた','行んだ','行った','行く是特殊音便：行った。'],
+['日本へ行ったことがあります。表示：','去过日本','要去日本','正在去日本','没去日本','去过日本','た形 + ことがあります表示曾有某种经历。'],
+['日曜日は映画を見たり、買い物したりします。表示：','周日会看看电影、买买东西等','周日只看电影','周日不出门','昨天看了电影','周日会看看电影、买买东西等','たり〜たりします列举有代表性的动作。'],
+['「飲みます」的た形是？','飲んだ','飲いた','飲った','飲みた','飲んだ','む结尾五段动词发生拨音便：飲んだ。'],
+['「一度もありません」常与什么搭配表达从未？','たことが','ながら','そうに','ために','たことが','一度も〜たことがありません表示一次也没有过。']]],
+['N4','第20课：普通形与引用','普通形、と思います、と言いました','💬',[
+['「行きます」的普通形现在肯定是？','行く','行きます','行った','行かないで','行く','行く是行きます对应的辞书形／普通形。'],
+['明日は雨だと思います。表示：','我认为明天会下雨','明天一定晴天','昨天在下雨','我不喜欢下雨','我认为明天会下雨','普通形 + と思います表达个人判断。'],
+['田中さんは来ないと言いました。表示：','田中说他不来','田中说他来了','田中问路','田中正在来','田中说他不来','普通形 + と言いました用于转述话语。'],
+['「高い」的普通形过去肯定是？','高かった','高くない','高いです','高くて','高かった','い形容词过去肯定：去い加かった。'],
+['「静かです」的普通形现在肯定是？','静かだ','静か','静かでした','静かじゃない','静かだ','な形容词普通形肯定常用静かだ。']]],
+['N4','第21课：条件表达 と／たら','恒常条件、假设条件与顺接','🌦️',[
+['春になる ___、桜が咲きます。','と','ても','ながら','ので','と','と可表达自然规律或必然结果。'],
+['時間があっ ___、映画を見ます。','たら','ても','ながら','ので','たら','たら可表示假设条件：如果有时间……。'],
+['雨が降っ ___、行きません。','たら','ながら','そうで','ため','たら','动词た形 + ら表示如果……。'],
+['「安ければ」来自哪个形容词？','安い','安く','安かった','安さ','安い','い形容词条件形：去い加ければ。'],
+['「暇なら、手伝ってください」表示：','如果有空，请帮忙','因为很忙，不帮忙','以前有空','必须休息','如果有空，请帮忙','な形容词／名词条件常用なら。']]],
+['N4','第22课：修饰名词的句子','普通形修饰名词、人物与事物说明','🧩',[
+['昨日買った本，意思是？','昨天买的书','明天买书','正在买书','卖掉的书','昨天买的书','普通形小句可直接放在名词前修饰名词。'],
+['日本で撮った写真です。表示：','在日本拍的照片','要去日本拍照','日本的摄影师','照片在日本','在日本拍的照片','撮った修饰后面的写真。'],
+['私が住んでいる町，表示：','我居住的城镇','我想去的城镇','我离开的城镇','我没见过的城镇','我居住的城镇','住んでいる是修饰町的普通形从句。'],
+['名词前的修饰句通常使用：','普通形','ます形','てください','命令形','普通形','名词修饰从句一般使用普通体。'],
+['「眼鏡をかけている人」是：','戴着眼镜的人','卖眼镜的人','买眼镜的人','摘眼镜的人','戴着眼镜的人','かけている修饰人，表示戴着眼镜的状态。']]],
+['N4','第23课：授受与帮助','てあげる／てもらう／てくれる','🎁',[
+['友達が宿題を手伝ってくれました。表示：','朋友帮我做作业','我帮朋友做作业','我让朋友做作业','朋友拒绝帮忙','朋友帮我做作业','てくれる表示别人为说话人或己方做某事。'],
+['私は妹に日本語を教えてあげました。表示：','我教妹妹日语','妹妹教我日语','我向老师学日语','妹妹让我教她','我教妹妹日语','てあげる表示自己为别人做某事。'],
+['先生に作文を直してもらいました。表示：','请老师帮我修改作文','我帮老师改作文','老师让我写作文','老师没看作文','请老师帮我修改作文','てもらう强调接受他人的帮助。'],
+['「貸してくれますか」是在问：','可以借给我吗？','可以借给你吗？','我能借出去吗？','要还书吗？','可以借给我吗？','てくれますか可请求对方为自己做某事。'],
+['表达“我请朋友教我”可用：','友達に教えてもらう','友達を教えてあげる','友達が教えさせる','友達に教えない','友達に教えてもらう','に标记提供帮助的人，てもらう表示接受帮助。']]],
+['N4','第24课：原因与理由','ので／のに／ても','🌧️',[
+['雨が降っている ___、出かけません。','ので','のに','ながら','まで','ので','ので表示原因理由，语气较柔和。'],
+['一生懸命勉強した ___、合格できませんでした。','のに','ので','なら','と','のに','のに表示与预期相反的转折。'],
+['雨が降っ ___、行きます。','ても','ので','のに','から','ても','ても表示即使……也……。'],
+['「忙しいので、行けません」表示：','因为忙，所以不能去','虽然忙但去了','忙完以后去','如果忙就去','因为忙，所以不能去','ので前接普通形，说明原因。'],
+['「高くても買います」表示：','即使贵也买','因为贵所以不买','便宜就买','以前买过','即使贵也买','い形容词去い + くても。']]],
+['N4','第25课：敬语入门与请求','尊敬表达、谦让表达、礼貌请求','🎎',[
+['「食べます」更尊敬的常见表达是？','召し上がります','いただきます','食べられない','食べて','召し上がります','召し上がります是食べる／飲む的尊敬语。'],
+['「言います」的谦让语是？','申します','おっしゃいます','話します','言われます','申します','申します是言います的谦让语。'],
+['「見ます」的尊敬语是？','ご覧になります','拝見します','見せます','見ています','ご覧になります','ご覧になります是見る的尊敬语。'],
+['「拝見します」属于：','谦让语','尊敬语','普通形','命令形','谦让语','拝見します是見る的谦让语。'],
+['初次向客户自我介绍，常说：','申します','召し上がります','ご覧になります','いらっしゃいます','申します','自报姓名时常用「〜と申します」。']]],
+['N4','N4综合：授受与敬语辨析','根据人物关系选择自然表达','🧠',[
+['社长はもう ___。','いらっしゃいました','参りました','いただきました','申しました','いらっしゃいました','いらっしゃる是行く／来る／いる的尊敬语。'],
+['私は先生のお宅へ ___。','参りました','いらっしゃいました','おっしゃいました','召し上がりました','参りました','参る是行く／来る的谦让语。'],
+['「いただきます」在授受语境中可表示：','我恭敬地接受／得到','别人恭敬地来','我命令别人','别人说话','我恭敬地接受／得到','いただく是もらう的谦让语。'],
+['先生が説明して ___。','くださいました','いただきました','あげました','もらいました','くださいました','てくださる表示对方为己方做某事，带尊敬语气。'],
+['客户に資料を送って ___。','いただきました','くださいました','あげました','さしあげました','いただきました','ていただく表示承蒙对方为自己做某事。']]]
+);
+
+const lessons=lessonData.map((x,i)=>({id:i,level:x[0],title:x[1],desc:x[2],icon:x[3],qs:x[4],xp:50+(i>4?10:0)}));
+const examN5=[['「毎朝」是什么意思？','每天早上','每天晚上','每周','昨天','每天早上','毎朝（まいあさ）是每天早上。'],['駅 ___ 友達に会いました。','で','を','へ','の','で','动作发生的场所用 で。'],['「高くないです」表示：','不贵','很贵','最贵','以前贵','不贵','い形容词否定去い加くない。'],['窓を開けてください。表示：','请开窗','请关窗','请出去','请坐下','请开窗','てください表示请求。'],['「旅行」读作：','りょこう','りょうり','りゅうがく','れんしゅう','りょこう','旅行读作 りょこう。'],['日曜日に映画を見 ___。','たいです','ほしいです','あります','います','たいです','动词ます去ます + たい。'],['猫が机の下に ___。','います','あります','です','します','います','动物用 います。'],['昨日、寿司を食べ ___。','ました','ます','ません','たい','ました','过去礼貌肯定使用ました。'],['「どちら」常用于：','两者选择','询问时间','询问价格','询问数量','两者选择','どちら用于二选一。'],['日本へ行ったことがあります。表示：','去过日本','要去日本','不去日本','正在去日本','去过日本','たことがあります表示经历。']];
+const examN4=[['音楽を聞き ___ 勉強します。','ながら','たら','ので','のに','ながら','ながら表示同时进行。'],['雨が降る ___ しれません。','かも','ても','ながら','ので','かも','かもしれません表示可能性。'],['早く寝なければ ___。','なりません','いいです','あります','います','なりません','义务表达。'],['この料理はおいし ___ です。','そう','よう','らしい','ため','そう','样态そう。'],['先生にほめ ___。','られました','させました','ましたら','ていました','られました','受身形表示被表扬。'],['母は私に野菜を食べ ___。','させました','られました','ていました','ないでした','させました','使役形表示让某人做。'],['宿題をした ___ 寝ます。','あとで','まえに','ながら','まで','あとで','た形 + あとで表示……之后。'],['彼は来ない ___ 思います。','と','を','に','で','と','普通形 + と 思います。'],['ここに座らなくても ___。','いいです','なりません','ください','あります','いいです','なくてもいい表示不必。'],['日本語が話せます。表示：','会说日语','正在说日语','想说日语','不说日语','会说日语','可能形表达能力。']];
+let state=JSON.parse(localStorage.getItem('nihongoQuestV2')||'{"xp":0,"done":[],"mistakes":[],"streak":0,"lastDay":"","cards":{},"totalCorrect":0,"totalAnswered":0}');
+let current=null,qi=0,selected=-1,answered=false,correctNow=0,cardIndex=0,flipped=false,examSet=null,examIndex=0,examScore=0;
+function save(){localStorage.setItem('nihongoQuestV2',JSON.stringify(state));updateStats()}
+function updateStats(){['xp','xpMap'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=state.xp});document.getElementById('streak').textContent=state.streak;let p=Math.round(state.done.length/lessons.length*100);document.getElementById('pct').textContent=p+'% 完成';document.getElementById('overall').style.width=p+'%';document.getElementById('stageName').textContent=state.done.length<5?'零基础 · 五十音':state.done.length<25?'N5 · 初级基础':'N4 · 进阶语法'}
+function showPage(p){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='review')renderMistakes();if(p==='kana')renderKana('hira');if(p==='vocab')renderFlash();if(p==='map')renderMap()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function continueLearning(){let l=lessons.find(x=>!state.done.includes(x.id)&&(x.id===0||state.done.includes(x.id-1)));if(l)startLesson(l.id);else showPage('map')}
+function cardHTML(l){let done=state.done.includes(l.id),locked=l.id>0&&!state.done.includes(l.id-1);return `<div class="lesson-card ${locked?'locked':''}" ${locked?'':'onclick="startLesson('+l.id+')"'}><div style="display:flex;justify-content:space-between"><span class="em">${l.icon}</span><span class="pill ${locked?'lock':''}">${done?'已通关':locked?'🔒 未解锁':l.level}</span></div><h4>${l.title}</h4><p>${l.desc}</p><div class="cardfoot"><span>5 道练习</span><span>${done?'✓ 完成':'+'+l.xp+' XP'}</span></div></div>`}
+function renderMap(){let html='';[['基础入门',0,5],['JLPT N5 · 大家的日语初级 I 主线',5,30],['JLPT N4 · 大家的日语初级 II 与进阶专题',30,lessons.length]].forEach(([name,a,b])=>{html+=`<div class="section-title"><h2>${name}</h2><span class="muted">${Math.min(b,lessons.length)-a} 关</span></div><div class="path">${lessons.slice(a,b).map(cardHTML).join('')}</div>`});document.getElementById('lessonMap').innerHTML=html}
+function renderHome(){document.getElementById('homeCourses').innerHTML=lessons.slice(0,3).map(l=>`<div class="course-row"><div class="course-icon">${l.icon}</div><div><b>${l.title}</b><small>${l.desc}</small></div><span class="pill ${state.done.includes(l.id)?'':'lock'}">${state.done.includes(l.id)?'完成':'课程'}</span></div>`).join('');let done=state.done.length;document.getElementById('missions').innerHTML=[['完成 1 个学习关卡',Math.min(done,1),1],['累计获得 30 XP',Math.min(state.xp,30),30],['累计通关 3 关',Math.min(done,3),3]].map(m=>`<div class="mission ${m[1]>=m[2]?'done':''}"><div class="tick">${m[1]>=m[2]?'✓':''}</div><div><b>${m[0]}</b><small>${m[1]} / ${m[2]}</small></div></div>`).join('');let d=['一','二','三','四','五','六','日'],today=(new Date().getDay()+6)%7;document.getElementById('week').innerHTML=d.map((x,i)=>`<span class="${i===today?'today':''}">${x}<b>${i===today?'✓':'·'}</b></span>`).join('');let next=lessons.find(l=>!state.done.includes(l.id)&&(l.id===0||state.done.includes(l.id-1)));document.getElementById('todayCards').innerHTML=next?cardHTML(next)+`<div class="lesson-card" onclick="showPage('kana')"><span class="em">あ</span><h4>五十音练习室</h4><p>随时练平假名、片假名和发音认读。</p><div class="cardfoot"><span>发音训练</span><span>开始 →</span></div></div>`:`<div class="panel">🎉 所有关卡完成，继续用模拟考试巩固知识！</div>`}
+function startLesson(id){if(id>0&&!state.done.includes(id-1))return;current=lessons[id];qi=0;correctNow=0;showPage('play');document.getElementById('lessonTitle').textContent=current.title;renderQuestion()}
+function renderQuestion(){let q=current.qs[qi];selected=-1;answered=false;document.getElementById('stepCount').textContent=(qi+1)+' / '+current.qs.length;document.getElementById('lessonBar').style.width=(qi/current.qs.length*100)+'%';document.getElementById('qtype').textContent='知识点小测 · 选择正确答案';document.getElementById('question').textContent=q[0];document.getElementById('qhint').textContent='';document.getElementById('feedback').innerHTML='';document.getElementById('xpHint').textContent='答对获得 +10 XP';document.getElementById('checkBtn').textContent='检查答案';document.getElementById('checkBtn').disabled=false;document.getElementById('answers').innerHTML=q.slice(1,5).map((a,i)=>`<button class="answer" onclick="choose(${i})">${['A','B','C','D'][i]}　${a}</button>`).join('')}
+function choose(i){if(answered)return;selected=i;document.querySelectorAll('.answer').forEach((b,j)=>b.classList.toggle('selected',j===i))}
+function checkAnswer(){if(!answered){if(selected<0){document.getElementById('feedback').innerHTML='<div class="feedback bad">先选择一个答案哦。</div>';return}answered=true;let q=current.qs[qi],ok=q[selected+1]===q[5];state.totalAnswered++;if(ok){correctNow++;state.totalCorrect++;state.xp+=10;document.getElementById('feedback').innerHTML=`<div class="feedback good">✓ 回答正确！${q[6]}</div>`}else{state.mistakes.push({lesson:current.title,q:q[0],correct:q[5],explain:q[6],time:Date.now()});document.getElementById('feedback').innerHTML=`<div class="feedback bad">正确答案：${q[5]}。${q[6]}</div>`}document.querySelectorAll('.answer').forEach((b,j)=>{if(q[j+1]===q[5])b.classList.add('correct');else if(j===selected)b.classList.add('wrong')});save();document.getElementById('checkBtn').textContent=qi===current.qs.length-1?'完成课程':'继续';document.getElementById('xpHint').textContent=ok?'+10 XP 已获得':'记住这个知识点，下次会更熟练'}else if(qi<current.qs.length-1){qi++;renderQuestion()}else finishLesson()}
+function finishLesson(){let fresh=!state.done.includes(current.id);if(fresh)state.done.push(current.id);let today=new Date().toISOString().slice(0,10);if(state.lastDay!==today){let y=new Date(Date.now()-86400000).toISOString().slice(0,10);state.streak=state.lastDay===y?state.streak+1:1;state.lastDay=today}if(fresh)state.xp+=current.xp;save();document.getElementById('completeTitle').textContent=fresh?'课程通关！':'复习完成！';document.getElementById('completeText').textContent=`本关答对 ${correctNow}/${current.qs.length} 题。${fresh?'下一关已经解锁！':'继续复习巩固知识。'}`;document.getElementById('completeXP').textContent='+'+(correctNow*10+(fresh?current.xp:0))+' XP';showPage('complete');renderHome()}
+function kanaMode(mode,btn){document.querySelectorAll('#kana .tab').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');renderKana(mode)}
+function renderKana(mode){let c=document.getElementById('kanaContent');if(mode==='quiz'){let row=Math.floor(Math.random()*kanaRows.length),col=Math.floor(Math.random()*5);let char=kanaRows[row][col];if(!char){renderKana('quiz');return}let correct=kanaRows[row][col+5],opts=[correct];while(opts.length<4){let r=kanaRows[Math.floor(Math.random()*kanaRows.length)],v=r[Math.floor(Math.random()*5)+5];if(v&&!opts.includes(v))opts.push(v)}opts.sort(()=>Math.random()-.5);c.innerHTML=`<div class="panel" style="max-width:520px;margin:auto;text-align:center"><div class="muted">假名认读挑战</div><div style="font-size:90px;font-weight:900;margin:22px">${char}</div><div class="answers">${opts.map(o=>`<button class="answer" onclick="kanaAnswer(this,'${o}','${correct}')">${o}</button>`).join('')}</div><button class="secondary" onclick="renderKana('quiz')">换一题</button></div>`;return}let rows=mode==='hira'?kanaRows:kataRows;c.innerHTML=`<div class="panel"><h3>${mode==='hira'?'平假名':'片假名'}清音表</h3><p class="muted">点击任意假名，可以听日语发音。先按行熟悉，再进行认读挑战。</p><div class="kana-grid">${rows.map(r=>r.slice(0,5).map((ch,i)=>ch?`<button class="kana" onclick="speak('${ch}')"><b>${ch}</b><small>${r[i+5]}</small></button>`:'<div></div>').join('')).join('')}</div><div class="notice">当前展示清音主表。熟悉后建议继续学习浊音（が、ざ、だ、ば）、半浊音（ぱ）、拗音（きゃ、しゅ、ちょ）、促音与长音。</div></div>`}
+function kanaAnswer(btn,v,correct){document.querySelectorAll('#kana .answer').forEach(b=>b.disabled=true);btn.classList.add(v===correct?'correct':'wrong');if(v!==correct)document.querySelectorAll('#kana .answer').forEach(b=>{if(b.textContent===correct)b.classList.add('correct')})}
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.82;speechSynthesis.speak(u)}else alert('当前浏览器不支持语音朗读。')}
+function renderFlash(){let due=vocab.filter((w,i)=>!state.cards[i]||state.cards[i].due<=Date.now()).length;document.getElementById('dueCount').textContent=due;document.getElementById('cardIndex').textContent=(cardIndex+1)+' / '+vocab.length;let w=vocab[cardIndex];document.getElementById('flashArea').innerHTML=`<div class="flashcard" onclick="flipCard()"><div><div class="muted">${flipped?'中文释义':'日语单词 · 点击翻面'}</div><div class="big">${w[0]}</div>${flipped?`<div class="translation">${w[1]}</div><div class="hint">${w[2]} · 点击🔊听发音</div>`:'<div class="hint">想一想它的意思，再点击卡片翻面</div>'}</div></div><div style="text-align:center;margin-top:10px"><button class="secondary" onclick="speak('${w[0].replace(/（.*?）/g,'')}')">🔊 听发音</button>　<span class="muted">${state.cards[cardIndex]?'已加入复习计划':'新单词'}</span></div>`;document.getElementById('vocabList').innerHTML=vocab.slice(0,15).map(w=>`<div class="wordrow"><div class="wordjp"><b>${w[0]}</b><small>${w[2]}</small></div><div class="wordmeaning">${w[1]}</div><button class="secondary" onclick="speak('${w[0].replace(/（.*?）/g,'')}')">🔊</button></div>`).join('')}
+function flipCard(){flipped=!flipped;renderFlash()}function nextCard(){cardIndex=(cardIndex+1)%vocab.length;flipped=false;renderFlash()}function prevCard(){cardIndex=(cardIndex-1+vocab.length)%vocab.length;flipped=false;renderFlash()}
+function rateCard(known){if(!flipped){flipCard();return}let c=state.cards[cardIndex]||{interval:0};c.interval=known?Math.min((c.interval||0)+1,5):0;let days=known?[1,2,4,7,15,30][c.interval]:0;c.due=Date.now()+days*86400000;state.cards[cardIndex]=c;save();nextCard()}
+function renderMistakes(){let m=state.mistakes;document.getElementById('mistakes').innerHTML=m.length?m.slice().reverse().map((x,i)=>`<div class="wordrow" style="align-items:flex-start"><div style="flex:1"><b>${x.q}</b><div style="color:var(--deep);margin:7px 0;font-size:13px">正确答案：${x.correct}</div><small class="muted">${x.lesson} · ${x.explain}</small></div><button class="secondary" onclick="removeMistake(${m.length-1-i})">已掌握</button></div>`).join(''):'<div class="empty">🎉 暂无错题。继续学习，答错的题会自动收集到这里。</div>'}
+function removeMistake(i){state.mistakes.splice(i,1);save();renderMistakes()}
+function startExam(level){examSet=(level==='N5'?examN5:examN4).map(q=>q);examIndex=0;examScore=0;renderExamQuestion()}
+function renderExamQuestion(){let q=examSet[examIndex];document.getElementById('examArea').innerHTML=`<div class="panel" style="margin-top:18px"><div style="display:flex;justify-content:space-between"><b>${examIndex+1} / ${examSet.length}</b><span class="muted">模拟练习</span></div><div class="progress" style="margin:12px 0 20px"><i style="width:${examIndex/examSet.length*100}%"></i></div><div class="question">${q[0]}</div><div class="answers">${q.slice(1,5).map((a,i)=>`<button class="answer" onclick="examChoose(${i})">${['A','B','C','D'][i]}　${a}</button>`).join('')}</div><div id="examFeedback"></div><button class="primary" id="examNext" disabled onclick="examNext()">确认并继续</button></div>`;window.examSelected=-1}
+function examChoose(i){window.examSelected=i;document.querySelectorAll('#examArea .answer').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('examNext').disabled=false}
+function examNext(){let q=examSet[examIndex];if(window.examSelected<0)return;if(q[window.examSelected+1]===q[5])examScore++;else state.mistakes.push({lesson:'模拟考试',q:q[0],correct:q[5],explain:q[6],time:Date.now()});examIndex++;if(examIndex<examSet.length)renderExamQuestion();else{state.totalAnswered+=examSet.length;state.totalCorrect+=examScore;state.xp+=examScore*5;save();document.getElementById('examArea').innerHTML=`<div class="panel result" style="margin-top:18px"><div class="trophy">🎓</div><h2>模拟练习完成</h2><h1>${examScore} / ${examSet.length}</h1><p class="muted">正确率 ${Math.round(examScore/examSet.length*100)}%。${examScore>=8?'基础掌握不错，继续挑战更高难度！':'建议回到对应课程复习错题，再来挑战。'}</p><b style="color:var(--deep)">获得 ${examScore*5} XP</b></div>`}}
+renderHome();renderMap();updateStats();
+
+const listenItems=[
+{jp:'毎朝、七時に起きます。',opts:['我每天早上七点起床。','我每天晚上七点睡觉。','我每周七天工作。','我昨天七点起床。'],a:0,tip:'毎朝（まいあさ）= 每天早上；起きます = 起床。'},
+{jp:'駅で友達を待っています。',opts:['我在车站等朋友。','我和朋友去车站。','朋友在家等我。','我在车站买东西。'],a:0,tip:'駅で表示动作发生地点；待っています = 正在等待。'},
+{jp:'週末は映画を見たり、買い物したりします。',opts:['周末会看看电影、买买东西等。','周末只看电影。','上周去买了电影。','周末必须工作。'],a:0,tip:'たり〜たりします用于列举有代表性的活动。'},
+{jp:'雨が降るかもしれませんから、傘を持って行きます。',opts:['可能下雨，所以我带伞去。','因为下雨了，所以我买伞。','我不喜欢下雨。','伞可能丢了。'],a:0,tip:'かもしれません = 也许、可能；傘を持って行きます = 带伞去。'},
+{jp:'日本へ行ったことがありますか。',opts:['你去过日本吗？','你要去日本吗？','你从日本回来了吗？','你住在日本吗？'],a:0,tip:'たことがありますか用于询问过去经历。'}
+];
+const readingText='わたしはリンです。去年、日本へ行きました。東京で友達に会って、一緒に浅草へ行きました。浅草で写真をたくさん撮りました。来年は京都へ行きたいと思っています。';
+const readingQs=[
+['リンさんはいつ日本へ行きましたか。',['去年','来年','毎週','昨日'],0,'去年（きょねん）= 去年。'],
+['東京で何をしましたか。',['朋友见面','买车','看医生','学习游泳'],0,'東京で友達に会って = 在东京见了朋友。'],
+['リンさんは来年どこへ行きたいですか。',['京都','大阪','北海道','奈良'],0,'来年は京都へ行きたいと思っています。']
+];
+let listenIndex=0,listenAnswered=false,readAnswered={};
+function renderPractice(){
+ const q=listenItems[listenIndex];
+ document.getElementById('listenArea').innerHTML=`<div class="exam-option"><div style="font-size:13px;color:var(--muted)">听力题 ${listenIndex+1} / ${listenItems.length}</div><button class="primary" style="margin:12px 0" onclick="speak('${q.jp}')">🔊 播放日语</button><div class="answers">${q.opts.map((o,i)=>`<button class="answer" onclick="listenChoose(${i})">${['A','B','C','D'][i]}　${o}</button>`).join('')}</div><div id="listenFeedback"></div><button class="secondary" onclick="nextListen()">下一题 →</button></div>`;
+ document.getElementById('readingArea').innerHTML=`<div style="background:#f7faf7;border-radius:12px;padding:14px;line-height:2;font-size:15px">${readingText}</div>${readingQs.map((q,i)=>`<div class="exam-option"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="answer" style="margin-top:7px" onclick="readChoose(${i},${j})">${['A','B','C','D'][j]}　${o}</button>`).join('')}<div id="readFb${i}"></div></div>`).join('')}`;
+}
+function listenChoose(i){if(listenAnswered)return;listenAnswered=true;let q=listenItems[listenIndex],ok=i===q.a;document.querySelectorAll('#listenArea .answer').forEach((b,j)=>{if(j===q.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong');b.disabled=true});document.getElementById('listenFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'回答正确！':'再听一遍也没关系。'} ${q.tip}</div>`;state.totalAnswered++;if(ok){state.totalCorrect++;state.xp+=5}save()}
+function nextListen(){listenIndex=(listenIndex+1)%listenItems.length;listenAnswered=false;renderPractice()}
+function readChoose(i,j){if(readAnswered[i]!==undefined)return;readAnswered[i]=j;let q=readingQs[i],ok=j===q[2];document.querySelectorAll(`#readingArea .exam-option:nth-of-type(${i+1}) .answer`).forEach((b,k)=>{if(k===q[2])b.classList.add('correct');else if(k===j)b.classList.add('wrong');b.disabled=true});document.getElementById('readFb'+i).innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'正确！':'正确答案：'+q[1][q[2]]+'。'} ${q[3]}</div>`;state.totalAnswered++;if(ok){state.totalCorrect++;state.xp+=5}save()}
+document.addEventListener("DOMContentLoaded",()=>{const oldShow=showPage;window.showPage=function(p){oldShow(p);if(p==="practice")renderPractice()}});
+
+// === Offline expansion pack: additional N4 modules and vocabulary ===
+const extraN4 = [
+['N4','N4专题：自动词与他动词','開く／開ける、閉まる／閉める','🚪',[
+['ドアが（　）。','開きます','開けます','開いて','開けて','開きます','自动词描述门自己处于打开状态：ドアが開きます。'],
+['私が窓を（　）。','開けます','開きます','開いています','開いた','開けます','他动词带宾语を：窓を開けます。'],
+['電気が（　）います。','消えて','消して','消す','消した','消えて','電気が消えています表示灯处于熄灭状态。'],
+['「皿を並べます」中的並べます是：','他动词','自动词','形容词','助词','他动词','並べる需要摆放某物，属于他动词。'],
+['自动词句常见助词是：','が','を','で','の','が','自动词常以が标记发生变化的主体。']]],
+['N4','N4专题：可能形与能力','読める、行ける、話せる','🗣️',[
+['「書きます」的可能形是？','書けます','書かれます','書かせます','書いて','書けます','五段动词可能形：う段变え段再加る。'],
+['「来ます」的可能形是？','来られます','来させます','来ます','来ない','来られます','来る的可能形为来られる（礼貌形来られます）。'],
+['漢字が読めます。表示：','会读汉字','正在写汉字','不喜欢汉字','教汉字','会读汉字','読めます表示具备阅读能力。'],
+['「します」的可能形是？','できます','しられます','させます','して','できます','する的可能形是不规则形式できる。'],
+['可能形的对象通常使用：','が','を','へ','から','が','能力表达中常见「日本語が話せます」。']]],
+['N4','N4专题：ように／ために','目的、变化与努力目标','🎯',[
+['忘れない（　）メモします。','ように','ため','ので','のに','ように','ない形 + ように表示为了达到某种状态。'],
+['日本で働く（　）日本語を勉強しています。','ために','ように','のに','ながら','ために','辞书形 + ために表示明确目的。'],
+['毎日練習して、泳げる（　）なりました。','ように','ために','ので','のに','ように','可能形 + ようになる表示逐渐变得能够做到。'],
+['健康の（　）毎日歩きます。','ために','ように','そうに','ながら','ために','名词 + のために表示为了……。'],
+['「聞こえるように話してください」表示：','请说得让人听得见','请不要说话','请大声唱歌','请听我说','请说得让人听得见','ように可表达希望达到的状态。']]],
+['N4','N4专题：そうです／ようです／らしい','样态、推测与传闻辨析','🔎',[
+['雨が降り（　）です。','そう','よう','らしい','ため','そう','ます形去ます + そう表示看起来快要……。'],
+['天気予報によると、明日は雨だ（　）です。','そう','よう','みたい','ながら','そう','普通形 + そうです表示传闻：听说……。'],
+['彼は疲れている（　）です。','よう','そうに','ため','ので','よう','普通形 + ようです表示根据迹象推测。'],
+['このケーキはおいし（　）です。','そう','よう','らしい','ため','そう','い形容词去い + そうです表示看起来……。'],
+['「らしい」常可表达：','听说／具有典型特征','必须','禁止','正在进行','听说／具有典型特征','らしい可用于传闻或典型特征判断。']]],
+['N4','N4专题：授受表达综合','あげる／くれる／もらう与て形','🎁',[
+['友達が私に本を貸して（　）。','くれました','あげました','もらいました','ください','くれました','别人为说话人做事用てくれる。'],
+['私は友達に写真を送って（　）。','あげました','くれました','もらいました','くださいました','あげました','自己为别人做事用てあげる。'],
+['先生に作文を見て（　）。','もらいました','あげました','くれました','くださいました','もらいました','接受帮助可用ていただく／てもらう。'],
+['「手伝ってくれてありがとう」表示：','谢谢你帮我','我帮你吧','请帮帮我','不用帮忙','谢谢你帮我','くれてありがとう感谢对方为自己做事。'],
+['表达“朋友替我买了票”可说：','友達が切符を買ってくれた','友達に切符を買ってあげた','友達を切符に買った','友達が切符を買わせた','友達が切符を買ってくれた','主语是朋友、受益者是我，用てくれる。']]],
+['N4','N4专题：敬语常用表达','お／ご～になります、～ていらっしゃいます','🏯',[
+['社長は何時に（　）か。','いらっしゃいます','参ります','おります','申します','いらっしゃいます','询问上司到来或所在，使用尊敬语いらっしゃる。'],
+['先生は今、研究室に（　）。','いらっしゃいます','おります','参ります','いただきます','いらっしゃいます','对老师使用尊敬语表达“在”。'],
+['「見ます」的谦让语是：','拝見します','ご覧になります','おっしゃいます','召し上がります','拝見します','拝見する是見る的谦让语。'],
+['「行きます」的谦让语是：','参ります','いらっしゃいます','おっしゃいます','ご覧になります','参ります','参る是行く／来る的谦让语。'],
+['「お名前を伺ってもよろしいですか」中的伺う是：','谦让语','尊敬语','普通形','命令形','谦让语','伺う是聞く／尋ねる的谦让语。']]],
+['N4','N4专题：复合表达与时间顺序','ところ、ばかり、まま、うちに','⏳',[
+['今、出かける（　）です。','ところ','ばかり','まま','うち','ところ','辞书形 + ところ表示正要做某事。'],
+['昼ご飯を食べた（　）です。','ばかり','ところに','まま','うちに','ばかり','た形 + ばかり表示刚刚做完。'],
+['窓を開けた（　）寝ました。','まま','ばかり','ところ','うちに','まま','まま表示保持某状态不变。'],
+['若い（　）いろいろ経験したいです。','うちに','ばかり','まま','ところ','うちに','うちに表示趁某状态持续期间。'],
+['「会議が始まるところです」表示：','会议正要开始','会议刚结束','会议正在进行','会议取消了','会议正要开始','辞书形 + ところ表示动作即将开始。']]],
+['N4','N4专题：推量与程度副词','かなり、ずいぶん、きっと、たぶん','📈',[
+['彼は（　）来ると思います。','たぶん','ぜんぜん','あまり','決して','たぶん','たぶん表示大概、或许。'],
+['今日は（　）寒いですね。','かなり','ぜんぜん','めったに','少しも','かなり','かなり表示相当、颇为。'],
+['明日は（　）晴れるでしょう。','きっと','ぜんぜん','あまり','なかなか','きっと','きっと表示说话人较强的确信。'],
+['「あまり食べません」表示：','不太吃','非常爱吃','完全不吃（绝对）','吃得很多','不太吃','あまり常与否定搭配表示不太……。'],
+['「ぜんぜん分かりません」表示：','完全不懂','有一点懂','非常明白','大概知道','完全不懂','ぜんぜん + 否定表示完全不……。']]],
+['N4','N4专题：N4综合语境挑战','句型选择、语义辨析与表达运用','🧠',[
+['時間があれば、手伝いに（　）。','行きます','行った','行くので','行きながら','行きます','ば条件表示如果有时间，就去帮忙。'],
+['毎日練習したので、上手に話せる（　）なりました。','ように','ために','そうに','のに','ように','可能形 + ようになる表示能力发生变化。'],
+['先生は学生に漢字を覚え（　）。','させました','られました','てくれました','もらいました','させました','使役形表达老师让学生记汉字。'],
+['駅に着いた（　）、電話してください。','ら','ながら','ので','のに','ら','たら可表示完成某动作后出现下一动作。'],
+['部長はもうお帰りに（　）。','なりました','しました','いました','ありました','なりました','お + 动词ます词干 + になる是尊敬表达。']]]
+];
+extraN4.forEach(x=>lessonData.push(x));
+// Add a broad original vocabulary pack (reading, meaning, category). Existing textbook wording is not reproduced.
+const extraWords = [
+['家族（かぞく）','家人','名词'],['父（ちち）','父亲（自谦称）','名词'],['母（はは）','母亲（自谦称）','名词'],['兄（あに）','哥哥（自谦称）','名词'],['姉（あね）','姐姐（自谦称）','名词'],['弟（おとうと）','弟弟','名词'],['妹（いもうと）','妹妹','名词'],['子ども（こども）','孩子','名词'],['男の人（おとこのひと）','男人','名词'],['女の人（おんなのひと）','女人','名词'],
+['朝ご飯（あさごはん）','早饭','名词'],['昼ご飯（ひるごはん）','午饭','名词'],['晩ご飯（ばんごはん）','晚饭','名词'],['料理（りょうり）','料理','名词'],['野菜（やさい）','蔬菜','名词'],['果物（くだもの）','水果','名词'],['肉（にく）','肉','名词'],['魚（さかな）','鱼','名词'],['卵（たまご）','鸡蛋','名词'],['牛乳（ぎゅうにゅう）','牛奶','名词'],['お茶（おちゃ）','茶','名词'],['水（みず）','水','名词'],['塩（しお）','盐','名词'],['砂糖（さとう）','砂糖','名词'],
+['春（はる）','春天','季节'],['夏（なつ）','夏天','季节'],['秋（あき）','秋天','季节'],['冬（ふゆ）','冬天','季节'],['天気（てんき）','天气','名词'],['晴れ（はれ）','晴天','名词'],['雨（あめ）','雨','名词'],['雪（ゆき）','雪','名词'],['風（かぜ）','风','名词'],['暑い（あつい）','热（天气）','い形容词'],['寒い（さむい）','冷（天气）','い形容词'],['暖かい（あたたかい）','暖和','い形容词'],['涼しい（すずしい）','凉爽','い形容词'],
+['住所（じゅうしょ）','地址','名词'],['地図（ちず）','地图','名词'],['道（みち）','道路','名词'],['交差点（こうさてん）','十字路口','名词'],['信号（しんごう）','红绿灯','名词'],['橋（はし）','桥','名词'],['空港（くうこう）','机场','名词'],['港（みなと）','港口','名词'],['切符（きっぷ）','车票','名词'],['乗り場（のりば）','乘车处','名词'],['地下鉄（ちかてつ）','地铁','名词'],['新幹線（しんかんせん）','新干线','名词'],
+['始めます（はじめます）','开始（某事）','动词'],['終わります（おわります）','结束','动词'],['教えます（おしえます）','教；告诉','动词'],['習います（ならいます）','学习；跟……学','动词'],['覚えます（おぼえます）','记住','动词'],['忘れます（わすれます）','忘记','动词'],['借ります（かります）','借入','动词'],['貸します（かします）','借出','动词'],['返します（かえします）','归还','动词'],['選びます（えらびます）','选择','动词'],['決めます（きめます）','决定','动词'],['調べます（しらべます）','调查；查找','动词'],['説明します（せつめいします）','说明','动词'],['連絡します（れんらくします）','联系','动词'],['運転します（うんてんします）','驾驶','动词'],['予約します（よやくします）','预约','动词'],['参加します（さんかします）','参加','动词'],['心配します（しんぱいします）','担心','动词'],
+['必要（ひつよう）','必要','な形容词'],['大切（たいせつ）','重要；珍贵','な形容词'],['安全（あんぜん）','安全','な形容词'],['危険（きけん）','危险','な形容词'],['簡単（かんたん）','简单','な形容词'],['複雑（ふくざつ）','复杂','な形容词'],['親切（しんせつ）','亲切','な形容词'],['まじめ','认真','な形容词'],['十分（じゅうぶん）','充分','な形容词'],['残念（ざんねん）','遗憾','な形容词'],['うれしい','高兴','い形容词'],['悲しい（かなしい）','悲伤','い形容词'],['楽しい（たのしい）','快乐；有趣','い形容词'],['難しい（むずかしい）','困难','い形容词'],['易しい（やさしい）','容易；简单','い形容词'],['強い（つよい）','强','い形容词'],['弱い（よわい）','弱','い形容词'],['若い（わかい）','年轻','い形容词'],
+['例えば（たとえば）','例如','副词'],['特に（とくに）','特别','副词'],['最近（さいきん）','最近','副词'],['必ず（かならず）','一定','副词'],['たぶん','大概','副词'],['きっと','一定；想必','副词'],['もちろん','当然','副词'],['だんだん','渐渐地','副词'],['やっと','终于','副词'],['しばらく','一会儿；暂时','副词'],['急に（きゅうに）','突然','副词'],['先に（さきに）','先；提前','副词'],['後で（あとで）','之后','副词'],['もうすぐ','马上','副词'],['なるべく','尽可能','副词'],
+['経験（けいけん）','经验','名词'],['意見（いけん）','意见','名词'],['約束（やくそく）','约定','名词'],['予定（よてい）','计划；安排','名词'],['用事（ようじ）','事情','名词'],['機会（きかい）','机会','名词'],['場合（ばあい）','情况','名词'],['理由（りゆう）','理由','名词'],['気持ち（きもち）','心情','名词'],['考え（かんがえ）','想法','名词'],['文化（ぶんか）','文化','名词'],['社会（しゃかい）','社会','名词'],['生活（せいかつ）','生活','名词'],['自然（しぜん）','自然','名词'],['世界（せかい）','世界','名词'],['外国（がいこく）','外国','名词'],['留学生（りゅうがくせい）','留学生','名词'],['会議（かいぎ）','会议','名词'],['試験（しけん）','考试','名词'],['質問（しつもん）','问题；提问','名词']
+];
+extraWords.forEach(w=>vocab.push(w));
+// Upgrade map counts and vocabulary navigation display to include all lessons/words.
+function renderMap(){let html='';[['基础入门',0,5],['JLPT N5 · 大家的日语初级 I 主线',5,30],['JLPT N4 · 大家的日语初级 II 与进阶专题',30,lessons.length]].forEach(([name,a,b])=>{html+=`<div class="section-title"><h2>${name}</h2><span class="muted">${Math.max(0,Math.min(b,lessons.length)-a)} 关</span></div><div class="path">${lessons.slice(a,b).map(cardHTML).join('')}</div>`});document.getElementById('lessonMap').innerHTML=html;refreshPlacementUI()}
+function refreshPlacementUI(){
+ const passed=state.placementPassed||{};
+ const n5=document.getElementById('placementN5Btn'),n4=document.getElementById('placementN4Btn');
+ if(n5)n5.textContent=passed.N5?'✓ N5 已通过 · 再次测试':'参加 N5 跳级考试';
+ if(n4)n4.textContent=passed.N4?'✓ N4 已通过 · 再次测试':'参加 N4 跳级考试';
+}
+let placementLevel=null,placementIndex=0,placementScore=0,placementSelected=-1;
+function startPlacementExam(level){
+ placementLevel=level;placementIndex=0;placementScore=0;placementSelected=-1;
+ renderPlacementQuestion();
+}
+function renderPlacementQuestion(){
+ const area=document.getElementById('placementArea');if(!area)return;
+ const set=placementLevel==='N5'?examN5:examN4,q=set[placementIndex];
+ area.innerHTML=`<div class="exam-option" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${placementLevel} 跳级考试</b><span class="muted">${placementIndex+1} / ${set.length}</span></div><div class="progress" style="margin:10px 0 18px"><i style="width:${placementIndex/set.length*100}%"></i></div><div class="question" style="font-size:20px">${q[0]}</div><div class="answers">${q.slice(1,5).map((a,i)=>`<button class="answer" onclick="placementChoose(${i})">${['A','B','C','D'][i]}　${a}</button>`).join('')}</div><div id="placementFeedback"></div><button class="primary" id="placementNext" disabled onclick="placementNextQuestion()">确认答案</button></div>`;
+ placementSelected=-1;
+}
+function placementChoose(i){placementSelected=i;document.querySelectorAll('#placementArea .answer').forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('placementNext').disabled=false}
+function placementNextQuestion(){
+ if(placementSelected<0)return;
+ const set=placementLevel==='N5'?examN5:examN4,q=set[placementIndex],ok=q[placementSelected+1]===q[5];
+ if(ok)placementScore++;else state.mistakes.push({lesson:placementLevel+'跳级考试',q:q[0],correct:q[5],explain:q[6],time:Date.now()});
+ placementIndex++;
+ if(placementIndex<set.length){renderPlacementQuestion();return;}
+ const pass=placementScore>=8,already=!!(state.placementPassed&&state.placementPassed[placementLevel]);
+ if(pass){
+  const limit=placementLevel==='N5'?5:30;
+  state.done=Array.from(new Set([...(state.done||[]),...Array.from({length:Math.min(limit,lessons.length)},(_,i)=>i)]));
+  state.placementPassed=state.placementPassed||{};state.placementPassed[placementLevel]=true;
+  if(!already)state.xp+=(placementLevel==='N5'?80:150);
+ }
+ state.totalAnswered=(state.totalAnswered||0)+set.length;state.totalCorrect=(state.totalCorrect||0)+placementScore;
+ save();
+ const area=document.getElementById('placementArea');
+ area.innerHTML=`<div class="result" style="padding:22px 10px"><div class="trophy">${pass?'🎉':'💪'}</div><h2>${pass?'跳级成功！':'还差一点，再试一次'}</h2><h1>${placementScore} / ${set.length}</h1><p>${pass?(placementLevel==='N5'?'已跳过基础入门 5 关，现在可以从 N5 主线继续学习。':'已跳过基础入门与 N5 共 30 关，现在可以直接进入 N4。'):'需要至少答对 8 题（80%）才可跳级。建议复习薄弱知识点后重考。'}</p><b style="color:var(--deep)">${pass?(already?'本次通过，不重复发放奖励':`跳级奖励 +${placementLevel==='N5'?80:150} XP`):'本次不解锁课程'}</b><div style="margin-top:14px"><button class="secondary" onclick="startPlacementExam('${placementLevel}')">重新测试</button> <button class="outline" onclick="renderMap()">查看闯关地图</button></div></div>`;
+ renderMap();
+}
+
+// Daily goal and activity accounting, persisted in local browser storage.
+let dailyGoal=Number(localStorage.getItem('nihongoDailyGoal')||40);
+if(localStorage.getItem('nihongoLastXP')===null)localStorage.setItem('nihongoLastXP',String(state.xp||0));
+function todayKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dailyXP(){try{return JSON.parse(localStorage.getItem('nihongoDailyXP')||'{}')[todayKey()]||0}catch(e){return 0}}
+const originalSave=save;
+save=function(){let before=Number(localStorage.getItem('nihongoLastXP')||0),delta=Math.max(0,(state.xp||0)-before);if(delta){let all={};try{all=JSON.parse(localStorage.getItem('nihongoDailyXP')||'{}')}catch(e){}all[todayKey()]=(all[todayKey()]||0)+delta;localStorage.setItem('nihongoDailyXP',JSON.stringify(all))}localStorage.setItem('nihongoLastXP',String(state.xp||0));originalSave();renderPlanStats()};
+function setDailyGoal(v){dailyGoal=Number(v)||40;localStorage.setItem('nihongoDailyGoal',String(dailyGoal));renderPlanStats()}
+function renderPlanStats(){let goal=document.getElementById('dailyGoal');if(goal)goal.value=String(dailyGoal);let xp=dailyXP();let t=document.getElementById('dailyProgressText'),m=document.getElementById('dailyMeter');if(t)t.textContent=`${Math.min(xp,dailyGoal)} / ${dailyGoal} XP`;if(m)m.style.width=Math.min(100,xp/dailyGoal*100)+'%';let due=vocab.filter((w,i)=>!state.cards[i]||state.cards[i].due<=Date.now()).length;let d=document.getElementById('dueWords');if(d)d.textContent=due;let mt=document.getElementById('mistakeTotal');if(mt)mt.textContent=state.mistakes.length;let wp=document.getElementById('weeklyPlan');if(wp){let labels=['周一','周二','周三','周四','周五','周六','周日'];let hist={};try{hist=JSON.parse(localStorage.getItem('nihongoDailyXP')||'{}')}catch(e){}let now=new Date(),day=(now.getDay()+6)%7;wp.innerHTML=labels.map((l,i)=>{let dt=new Date(now);dt.setDate(now.getDate()-day+i);let k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');let v=hist[k]||0;return `<div class="day-card"><b>${l}${i===day?' · 今天':''}</b><span>${v} / ${dailyGoal} XP</span><div class="meter"><i style="width:${Math.min(100,v/dailyGoal*100)}%"></i></div><small>${v>=dailyGoal?'目标完成':v?'继续保持':'安排一次短学习'}</small></div>`}).join('')}}
+function renderPlan(){renderPlanStats()}
+function exportProgress(){let payload={app:'Nihongo Quest Offline',version:4,exportedAt:new Date().toISOString(),state:state,dailyGoal:dailyGoal,dailyXP:localStorage.getItem('nihongoDailyXP')||'{}'};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='nihongo-quest-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importProgress(ev){let f=ev.target.files&&ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);let st=x.state||x;if(!st||!Array.isArray(st.done)||!Array.isArray(st.mistakes))throw new Error('格式不正确');state=st;localStorage.setItem('nihongoQuestV2',JSON.stringify(state));if(x.dailyGoal){dailyGoal=Number(x.dailyGoal);localStorage.setItem('nihongoDailyGoal',String(dailyGoal))}if(x.dailyXP)localStorage.setItem('nihongoDailyXP',x.dailyXP);localStorage.setItem('nihongoLastXP',String(state.xp||0));save();renderHome();renderMap();alert('学习进度已导入。')}catch(e){alert('导入失败：请选择本网站导出的 JSON 备份文件。')}};r.readAsText(f);ev.target.value=''}
+// Route to the plan page and refresh its figures whenever opened.
+const baseShowPage=showPage;
+showPage=function(p){baseShowPage(p);if(p==='practice')renderPractice();if(p==='plan')renderPlan()};
+// Ensure newly appended lesson modules are reflected in the live lesson objects.
+lessons.splice(0,lessons.length,...lessonData.map((x,i)=>({id:i,level:x[0],title:x[1],desc:x[2],icon:x[3],qs:x[4],xp:50+(i>4?10:0)})));
+renderMap();renderHome();updateStats();
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('离线缓存注册失败：', err));
+  });
+}
+</script>
+
+</body></html>
